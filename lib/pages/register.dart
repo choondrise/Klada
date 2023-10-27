@@ -63,7 +63,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   
                 // application name
                 const Text(
-                  "Betting analytics",
+                  "Betting 11",
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold
@@ -112,7 +112,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     GestureDetector(
                       onTap: widget.onTap,
                       child: const Text(
-                        "Sign Up now",
+                        "Sign In now",
                         style: TextStyle(
                           fontWeight: FontWeight.bold
                         ),

@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
@@ -12,8 +11,6 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
 
-  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
-
   void signOut() {
     // get auth service
     final authService = Provider.of<AuthService>(context, listen: false);
@@ -22,11 +19,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    String text = '';
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home Page'),
+        title: const Text('Betting 11'),
         actions: [
           IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
         ],
