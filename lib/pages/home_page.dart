@@ -21,10 +21,11 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Betting 11'),
+        title: const Text("Betting 11"),
         actions: [
           IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
         ],
+        backgroundColor: Colors.redAccent
       )
     );
   }

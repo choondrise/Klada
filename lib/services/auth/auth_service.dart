@@ -11,13 +11,17 @@ class AuthService extends ChangeNotifier{
   bool isAdmin = false;
 
   Future<UserCredential> signInWithEmailAndPassword(String email, String password) async {
+    UserCredential userCredential;
+    await checkIfAdmin(email);
+
     try {
-      UserCredential userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
-      checkIfAdmin(userCredential.user?.uid);
-      return userCredential;
+      userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
     } on FirebaseAuthException catch (e) {
+      isAdmin = false;
       throw Exception(e.code);
     }
+
+    return userCredential;
   }
 
   Future<UserCredential> signUpWithEmailAndPassword(String email, String password) async {
@@ -49,9 +53,9 @@ class AuthService extends ChangeNotifier{
     });
   }
 
-  void checkIfAdmin(userId) async {
-    DocumentSnapshot documentSnapshot = await _firestore.collection('admins').doc(userId).get();
-    isAdmin = documentSnapshot.exists;
+  Future<void> checkIfAdmin(username) async {
+    QuerySnapshot querySnapshot = await _firestore.collection('admins').where('username', isEqualTo: username).get();
+    isAdmin = querySnapshot.size > 0;
   }
 
 /*

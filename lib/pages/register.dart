@@ -58,7 +58,8 @@ class _RegisterPageState extends State<RegisterPage> {
                 // logo 
                 const Icon(
                   Icons.analytics,
-                  size: 120
+                  size: 120,
+                  color: Colors.red,
                 ),
                   
                 // application name

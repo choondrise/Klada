@@ -48,7 +48,8 @@ class _LoginPageState extends State<LoginPage> {
                 // logo 
                 const Icon(
                   Icons.analytics,
-                  size: 120
+                  size: 120,
+                  color: Colors.red,
                 ),
                   
                 // application name
