@@ -13,11 +13,11 @@ class AdminForumPage extends StatefulWidget {
 
 class _AdminForumPageState extends State<AdminForumPage> {
   final TextEditingController _messageController = TextEditingController();
-  final ForumService _forumService = ForumService();
+  final ChatService _chatService = ChatService();
 
   void sendMessage() async {
     if (_messageController.text.isNotEmpty) {
-      await _forumService.sendMessage(_messageController.text);
+      await _chatService.sendMessage(_messageController.text, 'forum');
       _messageController.clear();
     }
   }
@@ -45,20 +45,24 @@ class _AdminForumPageState extends State<AdminForumPage> {
 
   // build message input
   Widget _buildMessageInput() {
-    return Row(
-      children: [
-        Expanded(
-          child: CustomTextField(controller: _messageController, hintText: 'Valjaj lazne dojave', obscureText: false),
-        ),
-        IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 40,))
-      ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(25, 0, 15, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: CustomTextField(controller: _messageController, hintText: 'Valjaj lazne dojave', obscureText: false),
+          ),
+          const SizedBox(width: 10,),
+          IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 40,))
+        ],
+      ),
     );
   }
 
   // build message list
   Widget _buildMessageList() {
     return StreamBuilder(
-      stream: _forumService.getMessages(), 
+      stream: _chatService.getMessages('forum'), 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Text('Error${snapshot.error}');
@@ -83,7 +87,8 @@ class _AdminForumPageState extends State<AdminForumPage> {
           Expanded(
             child: _buildMessageList(),
           ),
-          _buildMessageInput()
+          _buildMessageInput(),
+          const SizedBox(height: 25,)
         ],
       ),
     );

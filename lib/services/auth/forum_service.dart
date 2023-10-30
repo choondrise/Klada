@@ -3,12 +3,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/model/message.dart';
 
-class ForumService extends ChangeNotifier {
+class ChatService extends ChangeNotifier {
 
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<void> sendMessage(String message) async {
+  Future<void> sendMessage(String message, String page) async {
     // get current admin
     final String currentUserId = _firebaseAuth.currentUser!.uid;
     final String currentUserEmail = _firebaseAuth.currentUser!.email.toString();
@@ -20,16 +20,16 @@ class ForumService extends ChangeNotifier {
     // add new message to the database
     await _firestore
       .collection('messages')
-      .doc('forum')
-      .collection('forum_messages')
+      .doc(page)
+      .collection('messages')
       .add(newMessage.toMap());
   }
 
-  Stream<QuerySnapshot> getMessages() {
+  Stream<QuerySnapshot> getMessages(String page) {
     return _firestore
       .collection('messages')
-      .doc('forum')
-      .collection('forum_messages')
+      .doc(page)
+      .collection('messages')
       .orderBy('timestamp', descending: false)
       .snapshots();
   }

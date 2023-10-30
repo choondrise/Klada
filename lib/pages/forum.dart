@@ -12,7 +12,7 @@ class ForumPage extends StatefulWidget {
 
 class _ForumPageState extends State<ForumPage> {
 
-  final ForumService _forumService = ForumService();
+  final ChatService _chatService = ChatService();
 
   Widget _buildMessageItem(DocumentSnapshot document) {
     Map<String, dynamic> data = document.data() as Map<String, dynamic>;
@@ -36,7 +36,7 @@ class _ForumPageState extends State<ForumPage> {
 
   Widget _buildMessageList() {
     return StreamBuilder(
-      stream: _forumService.getMessages(), 
+      stream: _chatService.getMessages('forum'), 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Text('Error${snapshot.error}');
