@@ -21,6 +21,8 @@ class AuthService extends ChangeNotifier{
       throw Exception(e.code);
     }
 
+    // TODO: add user in collection, and choose SetOptions(merge: true);
+
     return userCredential;
   }
 

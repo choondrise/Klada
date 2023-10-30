@@ -1,17 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:firebase_core/firebase_core.dart'; // Firebase Core
+import 'package:firebase_core/firebase_core.dart';
 import 'package:klada/firebase_options.dart';
+import 'package:klada/pages/admin/admin_forum_page.dart';
+import 'package:klada/pages/admin/admin_home_page.dart';
+import 'package:klada/pages/forum.dart';
+import 'package:klada/pages/news.dart';
+import 'package:klada/pages/rules.dart';
+import 'package:klada/pages/settings.dart';
+import 'package:klada/pages/stats.dart';
 import 'package:klada/services/auth/auth_gate.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
-
+ 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
+      systemStatusBarContrastEnforced: true
     ),
   );
 
@@ -30,9 +38,19 @@ class MyApp extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AuthGate(),
+      home: const AuthGate(),
+      routes: {
+        '/forum': (context) => const ForumPage(),
+        '/news': (context) => const NewsPage(),
+        '/stats': (context) => const StatsPage(),
+        '/rules': (context) => const RulesPage(),
+        '/settings': (context) => const SettingsPage(),
+
+        '/admin_forum': (context) => const AdminForumPage(),
+        '/admin_home': (context) => const AdminHomePage()
+      }
     );
   }
 }

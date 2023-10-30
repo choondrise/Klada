@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:klada/components/custom_button.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
@@ -21,12 +22,45 @@ class _AdminHomePageState extends State<AdminHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Betting 11/admin'),
-        actions: [
-          IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
-        ],
-        backgroundColor: Colors.redAccent,
-      )
+          title: const Text("Betting 11/Admin"),
+          actions: [
+            IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
+          ],
+          backgroundColor: Colors.redAccent
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 100.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomButton(onTap: () {
+                Navigator.pushNamed(context, '/admin_forum');
+              }, text: "Forum/A"),
+              const SizedBox(height: 25),
+
+              CustomButton(onTap: () {
+                Navigator.pushNamed(context, '/news');
+              }, text: "Vijesti"),
+              const SizedBox(height: 25),
+
+              CustomButton(onTap: () {
+                Navigator.pushNamed(context, '/stats');
+              }, text: "Statistika"),
+              const SizedBox(height: 25),
+
+              CustomButton(onTap: () {
+                Navigator.pushNamed(context, '/rules');
+              }, text: "Pravila"),
+              const SizedBox(height: 25),
+
+              CustomButton(onTap: () {
+                Navigator.pushNamed(context, '/settings');
+              }, text: "Postavke"),
+            ],
+          ),
+        )
+      ),
     );
   }
 }
