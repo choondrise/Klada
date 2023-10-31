@@ -36,7 +36,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
             children: [
               CustomButton(onTap: () {
                 Navigator.pushNamed(context, '/admin_forum');
-              }, text: "Forum/A"),
+              }, text: "Forum"),
               const SizedBox(height: 25),
 
               CustomButton(onTap: () {
@@ -52,6 +52,11 @@ class _AdminHomePageState extends State<AdminHomePage> {
               CustomButton(onTap: () {
                 Navigator.pushNamed(context, '/rules');
               }, text: "Pravila"),
+              const SizedBox(height: 25),
+
+              CustomButton(onTap: () {
+                Navigator.pushNamed(context, '/users');
+              }, text: "Korisnici"),
               const SizedBox(height: 25),
 
               CustomButton(onTap: () {

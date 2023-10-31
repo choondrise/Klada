@@ -11,14 +11,19 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
   void signOut() {
-    // get auth service
     final authService = Provider.of<AuthService>(context, listen: false);
     authService.signOut();
   }
 
   @override
   Widget build(BuildContext context) {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    if (authService.isAdmin) {
+      Navigator.pushNamed(context, '/admin_home');
+    }
+
     return Scaffold(
       appBar: AppBar(
           title: const Text("Betting 11"),

@@ -1,0 +1,207 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:klada/components/user_bubble.dart';
+
+class UsersPage extends StatefulWidget {
+  const UsersPage({super.key});
+
+  @override
+  State<UsersPage> createState() => _UsersPageState();
+}
+
+class _UsersPageState extends State<UsersPage> {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  final TextEditingController _usernameController = TextEditingController();
+
+  Future<void> _showDatePicker(String username) async {
+    final selectedDate = await showDatePicker(
+      context: context, 
+      initialDate: DateTime.now(), 
+      firstDate: DateTime(2020), 
+      lastDate: DateTime(2101)
+    );
+
+    if (selectedDate != null) {
+      final querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
+
+      if (querySnapshot.docs.isNotEmpty) {
+        final userDoc = querySnapshot.docs.first;
+        final userRef = _firestore.collection('users').doc(userDoc.id);
+
+        await userRef.update({'expiryDate': selectedDate});
+      }
+    }
+  }
+
+  Future<void> _deleteUser(String username) async {
+    final usersCollection = FirebaseFirestore.instance.collection('users');
+    final querySnapshot = await usersCollection.where('username', isEqualTo: username).get();
+
+    if (querySnapshot.docs.isNotEmpty) {
+      final userDoc = querySnapshot.docs.first;
+      final userRef = usersCollection.doc(userDoc.id);
+      
+      await userRef.delete();
+      await _firebaseAuth.authStateChanges().firstWhere((user) => user?.email == username);
+      await _firebaseAuth.currentUser?.delete();
+    }
+  }
+
+  Future<void> _showDeleteConfirmationDialog(BuildContext context, String username) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // The user must tap a button to close the dialog
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Confirm Deletion'),
+          content: Text('Konfirm da se izbacuje $username?'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Nemoj brajo, nemoj'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+            ),
+            TextButton(
+              child: const Text('Reshi brata'),
+              onPressed: () {
+                // Delete the user here
+                _deleteUser(username);
+                Navigator.of(context).pop(); // Close the dialog
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _showUsernameEntryDialog(BuildContext context) async {
+    return showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Dodaj korisnika'),
+          content: TextField(
+            controller: _usernameController,
+            decoration: const InputDecoration(labelText: 'Korisnicko ime'),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Kancel'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: const Text('Dodaj'),
+              onPressed: () {
+                _addUser(_usernameController.text);
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildUserItem(DocumentSnapshot document) {
+    Map<String, dynamic> data = document.data() as Map<String, dynamic>;
+    
+    return Container(
+      alignment: Alignment.center,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            UserBubble(username: data['username'], expiryDate: data['expiryDate']),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      _showDatePicker(data['username']);
+                    },
+                    child: const Icon(Icons.calendar_month, size: 20),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      _showDeleteConfirmationDialog(context, data['username']);
+                    },
+                    child: const Icon(Icons.delete, size: 20),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUserList() {
+    return StreamBuilder(
+      stream: _firestore.collection('users').orderBy('username').snapshots(), 
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Text('Error${snapshot.error}');
+        }
+
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Text("Ucitavanje...");
+        }
+
+        return ListView(
+          children: snapshot.data!.docs.map((document) => _buildUserItem(document)).toList(),
+        );
+      }
+    );
+  }
+
+  void _addUser(String username) {
+    final expiryDate = DateTime.now().add(const Duration(days: 30));
+
+    _firestore.collection('users').add({
+      'username': username,
+      'expiryDate': expiryDate,
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 50),
+            const Text("Korisnici", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30)),
+            Expanded(
+              child: _buildUserList() 
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: ElevatedButton(
+                onPressed: () {
+                  _showUsernameEntryDialog(context);
+                },
+                child: const Icon(Icons.add, size: 20),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -10,6 +10,7 @@ class NewsPage extends StatefulWidget {
 class _NewsPageState extends State<NewsPage> {
   @override
   Widget build(BuildContext context) {
+    // TODO: same as forum
     return const Placeholder();
   }
 }

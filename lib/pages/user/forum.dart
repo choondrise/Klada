@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/chat_bubble.dart';
-import 'package:klada/services/auth/forum_service.dart';
+import 'package:klada/services/auth/chat_service.dart';
 
 class ForumPage extends StatefulWidget {
   const ForumPage ({super.key});

@@ -22,6 +22,7 @@ class AuthGate extends StatelessWidget {
         builder:(context, snapshot) {
           // logged in
           if (snapshot.hasData) {
+            // authService.checkIfAdmin(snapshot.data!.email.toString());
             if (authService.isAdmin) {
               return const AdminHomePage();
             } else {

@@ -17,7 +17,7 @@ class AuthService extends ChangeNotifier{
     try {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
     } on FirebaseAuthException catch (e) {
-      isAdmin = false;
+      // isAdmin = false;
       throw Exception(e.code);
     }
 
