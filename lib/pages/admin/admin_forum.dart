@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/chat_bubble.dart';
 import 'package:klada/components/custom_text_field.dart';
-import 'package:klada/services/auth/chat_service.dart';
+import 'package:klada/services/chat_service.dart';
 
 class AdminForumPage extends StatefulWidget {
   const AdminForumPage({super.key});

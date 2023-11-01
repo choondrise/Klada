@@ -6,6 +6,7 @@ import 'package:klada/pages/admin/admin_forum.dart';
 import 'package:klada/pages/admin/admin_home.dart';
 import 'package:klada/pages/admin/users.dart';
 import 'package:klada/pages/user/forum.dart';
+import 'package:klada/pages/user/home.dart';
 import 'package:klada/pages/user/news.dart';
 import 'package:klada/pages/rules.dart';
 import 'package:klada/pages/settings.dart';
@@ -13,10 +14,12 @@ import 'package:klada/pages/user/stats.dart';
 import 'package:klada/services/auth/auth_gate.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
  
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  SharedPreferences prefs = await SharedPreferences.getInstance();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -27,22 +30,29 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => AuthService()),
+        ChangeNotifierProvider(create: (context) => AuthService(prefs: prefs)),
       ],
-      child: const MyApp(),
+      child: MyApp(prefs: prefs),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+
+  final SharedPreferences prefs;
+
+  const MyApp({
+    Key? key,
+    required this.prefs,
+  }) : super(key: key);
   
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const AuthGate(),
+      home: AuthGate(prefs: prefs),
       routes: {
+        '/home': (context) => const HomePage(),
         '/forum': (context) => const ForumPage(),
         '/news': (context) => const NewsPage(),
         '/stats': (context) => const StatsPage(),

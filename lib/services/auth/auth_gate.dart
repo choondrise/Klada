@@ -4,37 +4,77 @@ import 'package:klada/pages/admin/admin_home.dart';
 import 'package:klada/pages/user/home.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:klada/services/auth/login_or_register.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class AuthGate extends StatelessWidget {
+class AuthGate extends StatefulWidget {
+  final SharedPreferences prefs;
 
   const AuthGate({
     super.key,
+    required this.prefs
   });
 
   @override
-  Widget build(BuildContext context) {
-    final AuthService authService = context.read<AuthService>();
+  State<AuthGate> createState() => _AuthGateState();
+}
 
-    return Scaffold(
-      body: StreamBuilder(
-        stream:  FirebaseAuth.instance.authStateChanges(),
-        builder:(context, snapshot) {
-          // logged in
-          if (snapshot.hasData) {
-            // authService.checkIfAdmin(snapshot.data!.email.toString());
-            if (authService.isAdmin) {
-              return const AdminHomePage();
-            } else {
-              return const HomePage();
-            }
-          }
-          // not logged in
-          else {
-            return const LoginOrRegister();
-          }
-        },
-      ),
+class _AuthGateState extends State<AuthGate> {
+
+  Future<void> checkUserStatus() async {
+    final AuthService authService = context.read<AuthService>();
+    final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+
+    final user = firebaseAuth.currentUser;
+    if (user == null) {
+      return;
+    }
+    final String username = user.email.toString();
+
+    await authService.checkIfAdmin(username);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+    
+    return FutureBuilder<void>(
+      future: checkUserStatus(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Scaffold(
+            body: Center(
+              child: LoadingAnimationWidget.beat(
+                color: Colors.black,
+                size: 40,
+              )
+            )
+          );
+        } else if (snapshot.hasError) {
+          return Text("Error: ${snapshot.error}");
+        } else {
+          return Scaffold(
+            body: StreamBuilder(
+              stream: firebaseAuth.authStateChanges(),
+              builder:(context, snapshot) {
+                // logged in
+                if (snapshot.hasData) {            
+                  if (widget.prefs.getBool('isAdmin') ?? false) {
+                    return const AdminHomePage();
+                  } else {
+                    return const HomePage();
+                  }
+                }
+                // not logged in
+                else {
+                  return const LoginOrRegister();
+                }
+              },
+            ),
+          );
+        }
+      },
     );
   }
 }

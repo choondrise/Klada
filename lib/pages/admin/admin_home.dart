@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/custom_button.dart';
 import 'package:klada/services/auth/auth_service.dart';
@@ -12,6 +13,8 @@ class AdminHomePage extends StatefulWidget {
 
 class _AdminHomePageState extends State<AdminHomePage> {
 
+  final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+
   void signOut() {
     // get auth service
     final authService = Provider.of<AuthService>(context, listen: false);
@@ -22,7 +25,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: const Text("Betting 11/Admin"),
+          title: const Text("Betting 11"),
           actions: [
             IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
           ],

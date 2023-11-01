@@ -3,12 +3,19 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 // import 'package:device_info/device_info.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService extends ChangeNotifier{
 
+  final SharedPreferences prefs;
+
+  AuthService({
+    required this.prefs
+  });
+
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  bool isAdmin = false;
 
   Future<UserCredential> signInWithEmailAndPassword(String email, String password) async {
     UserCredential userCredential;
@@ -21,8 +28,6 @@ class AuthService extends ChangeNotifier{
       throw Exception(e.code);
     }
 
-    // TODO: add user in collection, and choose SetOptions(merge: true);
-
     return userCredential;
   }
 
@@ -30,21 +35,29 @@ class AuthService extends ChangeNotifier{
     UserCredential userCredential;
     
     try {
+      bool whitelisted = await checkIfWhitelisted(email);
+      if (!whitelisted) {
+        throw FirebaseAuthException(code: "Kolko para tolko muzike");
+      }
+
+
       userCredential = await _firebaseAuth.createUserWithEmailAndPassword(email: email, password: password);
     } on FirebaseAuthException catch (e) {
       throw Exception(e.code);
     }
 
-    createUserInFirestore(userCredential.user?.uid, email);
+    // createUserInFirestore(userCredential.user?.uid, email);
     return userCredential;
   }
 
   Future<void> signOut() async {
-    isAdmin = false;
+    DefaultCacheManager().emptyCache();
+    prefs.setBool('isAdmin', false);
     return await _firebaseAuth.signOut();
   }
 
   Future<void> createUserInFirestore(String? userId, String username) {
+    // ne treba kreirat, nego updateat da se promijeni id ako je moguce
     final user = _firestore.collection('users').doc(userId);
     // final deviceId = getDeviceId();
 
@@ -57,7 +70,12 @@ class AuthService extends ChangeNotifier{
 
   Future<void> checkIfAdmin(username) async {
     QuerySnapshot querySnapshot = await _firestore.collection('admins').where('username', isEqualTo: username).get();
-    isAdmin = querySnapshot.size > 0;
+    prefs.setBool('isAdmin', querySnapshot.size > 0);
+  }
+
+  Future<bool> checkIfWhitelisted(username) async {
+    QuerySnapshot querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
+    return querySnapshot.size == 1;
   }
 
 /*
