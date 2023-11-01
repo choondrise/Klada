@@ -46,7 +46,7 @@ class AuthService extends ChangeNotifier{
       throw Exception(e.code);
     }
 
-    // createUserInFirestore(userCredential.user?.uid, email);
+    createUserInFirestore(userCredential.user?.uid, email);
     return userCredential;
   }
 
@@ -57,7 +57,6 @@ class AuthService extends ChangeNotifier{
   }
 
   Future<void> createUserInFirestore(String? userId, String username) {
-    // ne treba kreirat, nego updateat da se promijeni id ako je moguce
     final user = _firestore.collection('users').doc(userId);
     // final deviceId = getDeviceId();
 
@@ -74,7 +73,7 @@ class AuthService extends ChangeNotifier{
   }
 
   Future<bool> checkIfWhitelisted(username) async {
-    QuerySnapshot querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
+    QuerySnapshot querySnapshot = await _firestore.collection('whitelist').where('username', isEqualTo: username).get();
     return querySnapshot.size == 1;
   }
 

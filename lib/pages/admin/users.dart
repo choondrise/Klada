@@ -36,15 +36,21 @@ class _UsersPageState extends State<UsersPage> {
   }
 
   Future<void> _deleteUser(String username) async {
-    final usersCollection = FirebaseFirestore.instance.collection('users');
+    final usersCollection = _firestore.collection('users');
+    final whitelistCollection = _firestore.collection('whitelist');
     final querySnapshot = await usersCollection.where('username', isEqualTo: username).get();
+    final whitelistQuerySnapshot = await whitelistCollection.where('username', isEqualTo: username).get();
 
     if (querySnapshot.docs.isNotEmpty) {
       final userDoc = querySnapshot.docs.first;
       final userRef = usersCollection.doc(userDoc.id);
+
+      final whitelistDoc = whitelistQuerySnapshot.docs.first;
+      final whitelistRef = whitelistCollection.doc(whitelistDoc.id);
       
       await userRef.delete();
-      await _firebaseAuth.authStateChanges().firstWhere((user) => user?.email == username);
+      await whitelistRef.delete();
+      await _firebaseAuth.authStateChanges().firstWhere((user) => user?.uid == userDoc.id);
       await _firebaseAuth.currentUser?.delete();
     }
   }
@@ -169,11 +175,8 @@ class _UsersPageState extends State<UsersPage> {
   }
 
   void _addUser(String username) {
-    final expiryDate = DateTime.now().add(const Duration(days: 30));
-
-    _firestore.collection('users').add({
-      'username': username,
-      'expiryDate': expiryDate,
+    _firestore.collection('whitelist').add({
+      'username': username
     });
   }
 
