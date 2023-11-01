@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/user_bubble.dart';
+import 'package:klada/components/whitelist_user_bubble.dart';
 
 class UsersPage extends StatefulWidget {
   const UsersPage({super.key});
@@ -14,6 +15,14 @@ class _UsersPageState extends State<UsersPage> {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final TextEditingController _usernameController = TextEditingController();
+  int _currentPage = 0;
+  final PageController _pageController = PageController(initialPage: 0);
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   Future<void> _showDatePicker(String username) async {
     final selectedDate = await showDatePicker(
@@ -37,22 +46,28 @@ class _UsersPageState extends State<UsersPage> {
 
   Future<void> _deleteUser(String username) async {
     final usersCollection = _firestore.collection('users');
-    final whitelistCollection = _firestore.collection('whitelist');
     final querySnapshot = await usersCollection.where('username', isEqualTo: username).get();
-    final whitelistQuerySnapshot = await whitelistCollection.where('username', isEqualTo: username).get();
 
     if (querySnapshot.docs.isNotEmpty) {
       final userDoc = querySnapshot.docs.first;
       final userRef = usersCollection.doc(userDoc.id);
 
-      final whitelistDoc = whitelistQuerySnapshot.docs.first;
-      final whitelistRef = whitelistCollection.doc(whitelistDoc.id);
-      
       await userRef.delete();
-      await whitelistRef.delete();
       await _firebaseAuth.authStateChanges().firstWhere((user) => user?.uid == userDoc.id);
       await _firebaseAuth.currentUser?.delete();
     }
+  }
+
+  Future<void> _deleteUserFromWhitelist(String username) async {
+    final whitelistCollection = _firestore.collection('whitelist');
+    final whitelistQuerySnapshot = await whitelistCollection.where('username', isEqualTo: username).get();
+
+    if (whitelistQuerySnapshot.docs.isNotEmpty) {
+      final whitelistDoc = whitelistQuerySnapshot.docs.first;
+      final whitelistRef = whitelistCollection.doc(whitelistDoc.id);
+      await whitelistRef.delete();
+    }
+
   }
 
   Future<void> _showDeleteConfirmationDialog(BuildContext context, String username) async {
@@ -174,6 +189,49 @@ class _UsersPageState extends State<UsersPage> {
     );
   }
 
+  Widget _buildWhitelistUserItem(DocumentSnapshot document) {
+    Map<String, dynamic> data = document.data() as Map<String, dynamic>;
+    
+    return Container(
+      alignment: Alignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          WhitelistUserBubble(username: data['username']),
+          Align(
+            alignment: Alignment.centerRight,
+            child: ElevatedButton(
+              onPressed: () {
+                _deleteUserFromWhitelist(data['username']);
+              },
+              child: const Icon(Icons.delete, size: 20),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildWhitelistUserList() {
+    return StreamBuilder(
+      stream: _firestore.collection('whitelist').orderBy('username').snapshots(), 
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Text('Error${snapshot.error}');
+        }
+
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Text("Ucitavanje...");
+        }
+
+        return ListView(
+          children: snapshot.data!.docs.map((document) => _buildWhitelistUserItem(document)).toList(),
+        );
+      }
+    );
+  }
+
   void _addUser(String username) {
     _firestore.collection('whitelist').add({
       'username': username
@@ -182,24 +240,77 @@ class _UsersPageState extends State<UsersPage> {
 
   @override
   Widget build(BuildContext context) {
+    List<Widget> lists = [_buildUserList(), _buildWhitelistUserList()];
+    List<String> listNames = ['Aktivni', 'Whitelist'];
+
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
           children: [
-            const SizedBox(height: 50),
-            const Text("Korisnici", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30)),
-            Expanded(
-              child: _buildUserList() 
+            // Lists in PageView
+            PageView.builder(
+              controller: _pageController,
+              onPageChanged: (int page) {
+                setState(() {
+                  _currentPage = page;
+                });
+              },
+              itemCount: 2,
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  return lists[0];
+                } else {
+                  return Column(
+                    children: [
+                      Expanded(
+                        child: lists[1],
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            _showUsernameEntryDialog(context);
+                          },
+                          child: const Icon(Icons.add, size: 20),
+                        ),
+                      ),
+                      const SizedBox(height: 40,)
+                    ],
+                  );
+                }
+              },
             ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: ElevatedButton(
-                onPressed: () {
-                  _showUsernameEntryDialog(context);
-                },
-                child: const Icon(Icons.add, size: 20),
+            
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 30,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List<Widget>.generate(
+                  lists.length, (index) {
+                    bool isSelected = _currentPage == index;
+      
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: InkWell(
+                        onTap: () {
+                          _pageController.animateToPage(index, duration: const Duration(milliseconds: 400), curve: Curves.decelerate);
+                        },
+                        child: Text(
+                          listNames[index],
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            decoration: isSelected ? TextDecoration.underline : TextDecoration.none,
+                          ),
+                        ),
+                      )
+                    );
+                  }
+                ),
               ),
             ),
           ],

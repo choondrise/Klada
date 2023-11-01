@@ -40,8 +40,14 @@ class AuthService extends ChangeNotifier{
         throw FirebaseAuthException(code: "Kolko para tolko muzike");
       }
 
-
       userCredential = await _firebaseAuth.createUserWithEmailAndPassword(email: email, password: password);
+
+      final whitelist = _firestore.collection('whitelist');
+      final snapshot = await whitelist.where('username', isEqualTo: email).get();
+      final whitelistedDoc = snapshot.docs.first;
+      final whitelistedRef = whitelist.doc(whitelistedDoc.id);
+      whitelistedRef.delete();
+      
     } on FirebaseAuthException catch (e) {
       throw Exception(e.code);
     }
