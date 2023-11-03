@@ -25,11 +25,11 @@ class _AdminHomePageState extends State<AdminHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: const Text("Betting 11"),
+          title: const Text("Betting 11", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
           actions: [
-            IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
+            IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.black,))
           ],
-          backgroundColor: Colors.redAccent
+          backgroundColor: Colors.white
       ),
       body: Center(
         child: Padding(

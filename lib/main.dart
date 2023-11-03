@@ -23,7 +23,7 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      systemStatusBarContrastEnforced: true
+      // systemStatusBarContrastEnforced: true
     ),
   );
 

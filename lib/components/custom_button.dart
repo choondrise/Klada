@@ -18,7 +18,7 @@ class CustomButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(22),
         decoration: const BoxDecoration(
-          color: Colors.red,
+          color: Colors.blueGrey,
           borderRadius: BorderRadius.all(Radius.circular(5))),
         child: Center(child: Text(
           text,
