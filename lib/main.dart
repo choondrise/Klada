@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:klada/firebase_options.dart';
 import 'package:klada/pages/admin/admin_forum.dart';
 import 'package:klada/pages/admin/admin_home.dart';
+import 'package:klada/pages/admin/admin_stats.dart';
 import 'package:klada/pages/admin/users.dart';
 import 'package:klada/pages/user/forum.dart';
 import 'package:klada/pages/user/home.dart';
@@ -60,7 +61,8 @@ class MyApp extends StatelessWidget {
         '/users': (context) => const UsersPage(),
         '/settings': (context) => const SettingsPage(),
         '/admin_forum': (context) => const AdminForumPage(),
-        '/admin_home': (context) => const AdminHomePage()
+        '/admin_home': (context) => const AdminHomePage(),
+        '/admin_stats': (context) => const AdminStatsPage()
       }
     );
   }
