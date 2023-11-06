@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,20 +7,25 @@ import 'package:klada/components/custom_text_field.dart';
 import 'package:klada/components/image_display_screen.dart';
 import 'package:klada/services/chat_service.dart';
 
-class AdminForumPage extends StatefulWidget {
-  const AdminForumPage({super.key});
+class AdminChatPage extends StatefulWidget {
+  final String pageName;
+  
+  const AdminChatPage({
+    super.key,
+    required this.pageName
+  });
 
   @override
-  State<AdminForumPage> createState() => _AdminForumPageState();
+  State<AdminChatPage> createState() => _AdminChatPageState();
 }
 
-class _AdminForumPageState extends State<AdminForumPage> {
+class _AdminChatPageState extends State<AdminChatPage> {
   final TextEditingController _messageController = TextEditingController();
   final ChatService _chatService = ChatService();
 
   void sendMessage() async {
     if (_messageController.text.isNotEmpty) {
-      await _chatService.sendMessage(_messageController.text, 'forum', false);
+      await _chatService.sendMessage(_messageController.text, widget.pageName, false);
       _messageController.clear();
     }
   }
@@ -34,7 +38,7 @@ class _AdminForumPageState extends State<AdminForumPage> {
     if (pickedFile != null) {
       final selectedImage = File(pickedFile.path);
       final imageUrl = await _chatService.uploadImage(selectedImage);
-      await _chatService.sendMessage(imageUrl, 'forum', true);
+      await _chatService.sendMessage(imageUrl, widget.pageName, true);
     }
   }
 
@@ -92,7 +96,7 @@ class _AdminForumPageState extends State<AdminForumPage> {
   // build message list
   Widget _buildMessageList() {
     return StreamBuilder(
-      stream: _chatService.getMessages('forum'), 
+      stream: _chatService.getMessages(widget.pageName), 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Text('Error${snapshot.error}');

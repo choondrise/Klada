@@ -43,7 +43,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
               const SizedBox(height: 25),
 
               CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/news');
+                Navigator.pushNamed(context, '/admin_news');
               }, text: "Vijesti"),
               const SizedBox(height: 25),
 

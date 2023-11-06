@@ -4,14 +4,20 @@ import 'package:klada/components/chat_bubble.dart';
 import 'package:klada/components/image_display_screen.dart';
 import 'package:klada/services/chat_service.dart';
 
-class ForumPage extends StatefulWidget {
-  const ForumPage ({super.key});
+class ChatPage extends StatefulWidget {
+  
+  final String pageName;
+  
+  const ChatPage ({
+    super.key,
+    required this.pageName
+  });
 
   @override
-  State<ForumPage > createState() => _ForumPageState();
+  State<ChatPage > createState() => _ChatPageState();
 }
 
-class _ForumPageState extends State<ForumPage> {
+class _ChatPageState extends State<ChatPage> {
 
   final ChatService _chatService = ChatService();
 
@@ -44,7 +50,7 @@ class _ForumPageState extends State<ForumPage> {
 
   Widget _buildMessageList() {
     return StreamBuilder(
-      stream: _chatService.getMessages('forum'), 
+      stream: _chatService.getMessages(widget.pageName), 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Text('Error${snapshot.error}');

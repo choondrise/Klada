@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:klada/firebase_options.dart';
-import 'package:klada/pages/admin/admin_forum.dart';
+import 'package:klada/pages/admin/admin_chat.dart';
 import 'package:klada/pages/admin/admin_home.dart';
 import 'package:klada/pages/admin/admin_stats.dart';
 import 'package:klada/pages/admin/users.dart';
-import 'package:klada/pages/user/forum.dart';
+import 'package:klada/pages/user/chat.dart';
 import 'package:klada/pages/user/home.dart';
-import 'package:klada/pages/user/news.dart';
 import 'package:klada/pages/rules.dart';
 import 'package:klada/pages/settings.dart';
 import 'package:klada/pages/user/stats.dart';
@@ -24,7 +23,6 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      // systemStatusBarContrastEnforced: true
     ),
   );
 
@@ -54,15 +52,16 @@ class MyApp extends StatelessWidget {
       home: AuthGate(prefs: prefs),
       routes: {
         '/home': (context) => const HomePage(),
-        '/forum': (context) => const ForumPage(),
-        '/news': (context) => const NewsPage(),
+        '/forum': (context) => const ChatPage(pageName: 'forum'),
+        '/news': (context) => const ChatPage(pageName: 'news'),
         '/stats': (context) => const StatsPage(),
         '/rules': (context) => const RulesPage(),
         '/users': (context) => const UsersPage(),
         '/settings': (context) => const SettingsPage(),
-        '/admin_forum': (context) => const AdminForumPage(),
+        '/admin_forum': (context) => const AdminChatPage(pageName: 'forum'),
         '/admin_home': (context) => const AdminHomePage(),
-        '/admin_stats': (context) => const AdminStatsPage()
+        '/admin_stats': (context) => const AdminStatsPage(),
+        '/admin_news': (context) => const AdminChatPage(pageName: 'news')
       }
     );
   }
