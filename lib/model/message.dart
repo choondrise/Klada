@@ -4,12 +4,14 @@ class Message {
   final String senderId;
   final String senderEmail;
   final String message;
+  final bool isPicture;
   final Timestamp timestamp;
 
   Message({
     required this.senderId,
     required this.senderEmail,
     required this.message,
+    required this.isPicture,
     required this.timestamp
   });
 
@@ -18,6 +20,7 @@ class Message {
       'senderId': senderId,
       'senderEmail': senderEmail,
       'message': message,
+      'isPicture': isPicture,
       'timestamp': timestamp
     };
   }

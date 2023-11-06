@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/chat_bubble.dart';
+import 'package:klada/components/image_display_screen.dart';
 import 'package:klada/services/chat_service.dart';
 
 class ForumPage extends StatefulWidget {
@@ -16,7 +17,14 @@ class _ForumPageState extends State<ForumPage> {
 
   Widget _buildMessageItem(DocumentSnapshot document) {
     Map<String, dynamic> data = document.data() as Map<String, dynamic>;
-    
+    Widget message;
+
+    if (data['isPicture'] == true) {
+      message = ImageDisplayScreen(imageUrl: document['message']);
+    } else {
+      message = ChatBubble(message: data['message'], bubbleColor: Colors.redAccent);
+    }
+
     return Container(
       alignment: Alignment.centerLeft,
       child: Padding(
@@ -27,7 +35,7 @@ class _ForumPageState extends State<ForumPage> {
           children: [
             Text(data['senderEmail']),
             const SizedBox(height: 5),
-            ChatBubble(message: data['message'], bubbleColor: Colors.redAccent)
+            message
           ],
         ),
       ),

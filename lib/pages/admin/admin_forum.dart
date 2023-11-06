@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:klada/components/chat_bubble.dart';
 import 'package:klada/components/custom_text_field.dart';
+import 'package:klada/components/image_display_screen.dart';
 import 'package:klada/services/chat_service.dart';
 
 class AdminForumPage extends StatefulWidget {
@@ -17,14 +21,33 @@ class _AdminForumPageState extends State<AdminForumPage> {
 
   void sendMessage() async {
     if (_messageController.text.isNotEmpty) {
-      await _chatService.sendMessage(_messageController.text, 'forum');
+      await _chatService.sendMessage(_messageController.text, 'forum', false);
       _messageController.clear();
+    }
+  }
+
+  Future<void> pickImage() async {
+    ImagePicker picker = ImagePicker();
+
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      final selectedImage = File(pickedFile.path);
+      final imageUrl = await _chatService.uploadImage(selectedImage);
+      await _chatService.sendMessage(imageUrl, 'forum', true);
     }
   }
 
   // build message item
   Widget _buildMessageItem(DocumentSnapshot document) {
     Map<String, dynamic> data = document.data() as Map<String, dynamic>;
+    Widget message;
+
+    if (data['isPicture'] == true) {
+      message = ImageDisplayScreen(imageUrl: document['message']);
+    } else {
+      message = ChatBubble(message: data['message'], bubbleColor: Colors.blueGrey);
+    }
     
     return Container(
       alignment: Alignment.centerRight,
@@ -36,7 +59,12 @@ class _AdminForumPageState extends State<AdminForumPage> {
           children: [
             Text(data['senderEmail']),
             const SizedBox(height: 5),
-            ChatBubble(message: data['message'], bubbleColor: Colors.blueGrey)
+            GestureDetector(
+              onLongPress: () {
+                _showDeleteConfirmationDialog(context, document);
+              },
+              child: message,
+            )
           ],
         ),
       ),
@@ -53,7 +81,9 @@ class _AdminForumPageState extends State<AdminForumPage> {
             child: CustomTextField(controller: _messageController, hintText: 'Valjaj lazne dojave', obscureText: false),
           ),
           const SizedBox(width: 10,),
-          IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 40,))
+          IconButton(onPressed: pickImage, icon: const Icon(Icons.photo, size: 30),),
+          const SizedBox(width: 10,),
+          IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 30,))
         ],
       ),
     );
@@ -76,6 +106,40 @@ class _AdminForumPageState extends State<AdminForumPage> {
           children: snapshot.data!.docs.map((document) => _buildMessageItem(document)).toList(),
         );
       }
+    );
+  }
+
+  void _deleteMessage(DocumentSnapshot document) async {
+    DocumentReference reference = document.reference;
+    await reference.delete();
+  }
+
+  Future<void> _showDeleteConfirmationDialog(BuildContext context, DocumentSnapshot document) async {
+    return showDialog(
+      context: context,
+      barrierDismissible: false, // User must tap button to close dialog
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: const Text('Brisi poruku'),
+          content: const Text('Os sigurno'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Necu'),
+              onPressed: () {
+                Navigator.of(dialogContext).pop(); // Close the dialog
+              },
+            ),
+            TextButton(
+              child: const Text('Aj da necu'),
+              onPressed: () {
+                Navigator.of(dialogContext).pop(); // Close the dialog
+                // Perform the actual deletion
+                _deleteMessage(document);
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
