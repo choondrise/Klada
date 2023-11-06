@@ -13,21 +13,17 @@ class AdminHomePage extends StatefulWidget {
 
 class _AdminHomePageState extends State<AdminHomePage> {
 
-  final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
-
-  void signOut() {
-    // get auth service
-    final authService = Provider.of<AuthService>(context, listen: false);
-    authService.signOut();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
           title: const Text("Betting 11", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
           actions: [
-            IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.black,))
+            IconButton(
+              onPressed: () {
+                Navigator.pushNamed(context, '/settings');
+              }, 
+              icon: const Icon(Icons.settings, color: Colors.black,))
           ],
           backgroundColor: Colors.white
       ),
@@ -61,10 +57,6 @@ class _AdminHomePageState extends State<AdminHomePage> {
                 Navigator.pushNamed(context, '/users');
               }, text: "Korisnici"),
               const SizedBox(height: 25),
-
-              CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/settings');
-              }, text: "Postavke"),
             ],
           ),
         )
