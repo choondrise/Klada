@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:klada/main.dart';
+import 'package:klada/model/custom_theme.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key});
+  final SharedPreferences prefs;
+
+  const SettingsPage({
+    super.key,
+    required this.prefs
+  });
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -21,20 +29,42 @@ class _SettingsPageState extends State<SettingsPage> {
     authService.signOut();
   }
 
+  void _setTheme(bool isDarkMode) {
+    if (isDarkMode) {
+      MyApp.of(context)!.setTheme(CustomThemes.darkTheme);
+    } else {
+      MyApp.of(context)!.setTheme(CustomThemes.lightTheme);
+    }
+  }
+
+  void initPrefs() {
+    if (widget.prefs.getBool('isDarkMode') == null) {
+      widget.prefs.setBool('isDarkMode', isDarkMode);
+    } else {
+      isDarkMode = widget.prefs.getBool('isDarkMode')!;
+    }
+    if (widget.prefs.getBool('followSystem') == null) {
+      widget.prefs.setBool('followSystem', followSystem);
+    } else {
+      followSystem = widget.prefs.getBool('followSystem')!;
+    }
+    if (widget.prefs.getBool('notifications') == null) {
+      widget.prefs.setBool('notifications', receiveNotifications);
+    } else {
+      receiveNotifications = widget.prefs.getBool('notifications')!;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    initPrefs();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Postavke', style: TextStyle(color: Colors.black),),
-        actions: [
-          IconButton(
-            onPressed: () {
-              signOut();
-            }, 
-            icon: const Icon(Icons.logout, color: Colors.black,))
-        ],
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.red,
         foregroundColor: Colors.black,
+        // titleTextStyle: Theme.of(context).appBarTheme.titleTextStyle,
+        title: const Text('Postavke', style: TextStyle(color: Colors.black),),
+        centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -44,10 +74,12 @@ class _SettingsPageState extends State<SettingsPage> {
               title: const Text('Dark Mode'),
               trailing: Switch(
                 activeColor: Colors.amberAccent,
-                value: isDarkMode,
+                value: widget.prefs.getBool('isDarkMode')!,
                 onChanged: (value) {
                   setState(() {
                     isDarkMode = value;
+                    _setTheme(value);
+                    widget.prefs.setBool('isDarkMode', value);
                   });
                 },
               ),

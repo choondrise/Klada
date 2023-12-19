@@ -136,73 +136,75 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          const SizedBox(height: 40,),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text("Statistika", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 40,),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text("Statistika", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),),
+              ),
             ),
-          ),
-          _getData(),
-          Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: CustomButton(
-              text: 'Add row',
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return AlertDialog(
-                      title: const Text('Add Row'),
-                      content: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          TextFormField(
-                            controller: _weekController,
-                            decoration: const InputDecoration(labelText: 'Week'),
+            _getData(),
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: CustomButton(
+                text: 'Add row',
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: const Text('Add Row'),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextFormField(
+                              controller: _weekController,
+                              decoration: const InputDecoration(labelText: 'Week'),
+                            ),
+                            TextFormField(
+                              controller: _successRateController,
+                              decoration: const InputDecoration(labelText: 'Success Rate'),
+                            ),
+                            TextFormField(
+                              controller: _ratioController,
+                              decoration: const InputDecoration(labelText: 'Ratio'),
+                            ),
+                          ],
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                            child: const Text('Cancel'),
                           ),
-                          TextFormField(
-                            controller: _successRateController,
-                            decoration: const InputDecoration(labelText: 'Success Rate'),
-                          ),
-                          TextFormField(
-                            controller: _ratioController,
-                            decoration: const InputDecoration(labelText: 'Ratio'),
+                          TextButton(
+                            onPressed: () async {
+                              await _firestore.collection('stats').add({
+                                'week': _weekController.text,
+                                'success_rate': _successRateController.text,
+                                'ratio': _ratioController.text,
+                              });
+                              _weekController.clear();
+                              _successRateController.clear();
+                              _ratioController.clear();
+                              Navigator.of(context).pop();
+                            },
+                            child: const Text('Add'),
                           ),
                         ],
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: const Text('Cancel'),
-                        ),
-                        TextButton(
-                          onPressed: () async {
-                            await _firestore.collection('stats').add({
-                              'week': _weekController.text,
-                              'success_rate': _successRateController.text,
-                              'ratio': _ratioController.text,
-                            });
-                            _weekController.clear();
-                            _successRateController.clear();
-                            _ratioController.clear();
-                            Navigator.of(context).pop();
-                          },
-                          child: const Text('Add'),
-                        ),
-                      ],
-                    );
-                  },
-                );
-              },
+                      );
+                    },
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

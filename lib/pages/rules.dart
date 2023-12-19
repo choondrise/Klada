@@ -11,17 +11,15 @@ class _RulesPageState extends State<RulesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.red,
+        foregroundColor: Colors.black,
+        title: const Text("Pravila", style:TextStyle(color: Colors.black),),
+        centerTitle: true,
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: const [
-          SizedBox(height: 25.0),
-          Text(
-            'Rules',
-            style: TextStyle(
-              fontSize: 40.0,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
           SizedBox(height: 16.0),
           Text(
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '

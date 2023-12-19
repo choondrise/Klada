@@ -72,19 +72,27 @@ class _StatsPageState extends State<StatsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          const SizedBox(height: 40,),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12),
+    return SafeArea(
+      child: Scaffold(
+        appBar: AppBar(
+        backgroundColor: Colors.red,
+        foregroundColor: Colors.black,
+        title: const Text("Statistika", style: const TextStyle(color: Colors.black),),
+        centerTitle: true,
+      ),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
             child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text("Statistika", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),),
+              alignment: Alignment.center,
+              child: Column(
+                children: [
+                  _getData(),
+                ],
+              ),
             ),
           ),
-          _getData(),
-        ],
+        ),
       ),
     );
   }

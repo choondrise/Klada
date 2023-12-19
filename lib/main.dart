@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:klada/firebase_options.dart';
+import 'package:klada/model/custom_theme.dart';
 import 'package:klada/pages/admin/admin_chat.dart';
 import 'package:klada/pages/admin/admin_home.dart';
 import 'package:klada/pages/admin/admin_stats.dart';
@@ -23,6 +24,7 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
     ),
   );
 
@@ -36,7 +38,7 @@ void main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
 
   final SharedPreferences prefs;
 
@@ -44,12 +46,36 @@ class MyApp extends StatelessWidget {
     Key? key,
     required this.prefs,
   }) : super(key: key);
-  
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+
+  static _MyAppState? of(BuildContext context) => context.findAncestorStateOfType<_MyAppState>();
+}
+
+class _MyAppState extends State<MyApp> {
+
+  ThemeData _themeData = CustomThemes.lightTheme;
+
+  @override
+  void initState() {
+    _themeData = widget.prefs.getBool('isDarkMode') == null && widget.prefs.getBool('isDarkMode')! ? CustomThemes.darkTheme : CustomThemes.lightTheme;
+    super.initState();
+  }
+
+  // Function to set the theme
+  void setTheme(ThemeData themeData) {
+    setState(() {
+      _themeData = themeData;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    // 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AuthGate(prefs: prefs),
+      home: AuthGate(prefs: widget.prefs),
       routes: {
         '/home': (context) => const HomePage(),
         '/forum': (context) => const ChatPage(pageName: 'forum'),
@@ -57,7 +83,7 @@ class MyApp extends StatelessWidget {
         '/stats': (context) => const StatsPage(),
         '/rules': (context) => const RulesPage(),
         '/users': (context) => const UsersPage(),
-        '/settings': (context) => const SettingsPage(),
+        '/settings': (context) => SettingsPage(prefs: widget.prefs),
         '/admin_forum': (context) => const AdminChatPage(pageName: 'forum'),
         '/admin_home': (context) => const AdminHomePage(),
         '/admin_stats': (context) => const AdminStatsPage(),
