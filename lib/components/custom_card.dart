@@ -16,17 +16,17 @@ class CustomCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(10),
       ),
       elevation: 5,
       child: InkWell(
-        borderRadius: BorderRadius.circular(25), // Set BorderRadius for InkWell
+        borderRadius: BorderRadius.circular(10), // Set BorderRadius for InkWell
         onTap: onTap,
         child: SizedBox(
           height: 70,
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(25), // Set BorderRadius for InkWell
+              borderRadius: BorderRadius.circular(10), // Set BorderRadius for InkWell
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,

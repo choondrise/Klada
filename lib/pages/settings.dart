@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:klada/main.dart';
-import 'package:klada/model/custom_theme.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,25 +27,7 @@ class _SettingsPageState extends State<SettingsPage> {
     authService.signOut();
   }
 
-  void _setTheme(bool isDarkMode) {
-    if (isDarkMode) {
-      MyApp.of(context)!.setTheme(CustomThemes.darkTheme);
-    } else {
-      MyApp.of(context)!.setTheme(CustomThemes.lightTheme);
-    }
-  }
-
   void initPrefs() {
-    if (widget.prefs.getBool('isDarkMode') == null) {
-      widget.prefs.setBool('isDarkMode', isDarkMode);
-    } else {
-      isDarkMode = widget.prefs.getBool('isDarkMode')!;
-    }
-    if (widget.prefs.getBool('followSystem') == null) {
-      widget.prefs.setBool('followSystem', followSystem);
-    } else {
-      followSystem = widget.prefs.getBool('followSystem')!;
-    }
     if (widget.prefs.getBool('notifications') == null) {
       widget.prefs.setBool('notifications', receiveNotifications);
     } else {
@@ -65,39 +45,16 @@ class _SettingsPageState extends State<SettingsPage> {
         // titleTextStyle: Theme.of(context).appBarTheme.titleTextStyle,
         title: const Text('Postavke', style: TextStyle(color: Colors.black),),
         centerTitle: true,
+        actions: [
+          IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: <Widget>[
             ListTile(
-              title: const Text('Dark Mode'),
-              trailing: Switch(
-                activeColor: Colors.amberAccent,
-                value: widget.prefs.getBool('isDarkMode')!,
-                onChanged: (value) {
-                  setState(() {
-                    isDarkMode = value;
-                    _setTheme(value);
-                    widget.prefs.setBool('isDarkMode', value);
-                  });
-                },
-              ),
-            ),
-            ListTile(
-              title: const Text('Follow System Settings'),
-              trailing: Switch(
-                activeColor: Colors.amberAccent,
-                value: followSystem,
-                onChanged: (value) {
-                  setState(() {
-                    followSystem = value;
-                  });
-                },
-              ),
-            ),
-            ListTile(
-              title: const Text('Notifications'),
+              title: const Text('Obavijesti'),
               trailing: Switch(
                 activeColor: Colors.amberAccent,
                 value: receiveNotifications,

@@ -23,8 +23,8 @@ class _StatsPageState extends State<StatsPage> {
               
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(
-            child: LoadingAnimationWidget.beat(
-              color: Colors.black,
+            child: LoadingAnimationWidget.waveDots(
+              color: Colors.deepOrange,
               size: 40,
             )
           );

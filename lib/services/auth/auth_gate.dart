@@ -45,8 +45,8 @@ class _AuthGateState extends State<AuthGate> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Scaffold(
             body: Center(
-              child: LoadingAnimationWidget.beat(
-                color: Colors.black,
+              child: LoadingAnimationWidget.waveDots(
+                color: Colors.deepOrange,
                 size: 40,
               )
             )

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:klada/firebase_options.dart';
-import 'package:klada/model/custom_theme.dart';
 import 'package:klada/pages/admin/admin_chat.dart';
 import 'package:klada/pages/admin/admin_home.dart';
 import 'package:klada/pages/admin/admin_stats.dart';
@@ -54,21 +53,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-
-  ThemeData _themeData = CustomThemes.lightTheme;
-
-  @override
-  void initState() {
-    _themeData = widget.prefs.getBool('isDarkMode') == null && widget.prefs.getBool('isDarkMode')! ? CustomThemes.darkTheme : CustomThemes.lightTheme;
-    super.initState();
-  }
-
-  // Function to set the theme
-  void setTheme(ThemeData themeData) {
-    setState(() {
-      _themeData = themeData;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {

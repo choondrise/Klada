@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animated_button/flutter_animated_button.dart';
+
 
 class CustomButton extends StatelessWidget {
  
@@ -13,22 +15,28 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(22),
-        decoration: const BoxDecoration(
-          color: Colors.blueGrey,
-          borderRadius: BorderRadius.all(Radius.circular(5))),
-        child: Center(child: Text(
-          text,
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            fontSize: 16
-          ),
-        )),
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.deepOrange,
+        borderRadius: BorderRadius.all(Radius.circular(5))),
+        child: Center(child: AnimatedButton(
+          borderRadius: 5.0,
+          backgroundColor: Colors.deepOrange,
+          onPress: onTap,
+          text: text,
+          textStyle: const TextStyle(
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+              fontSize: 16
+            ),
+          transitionType: TransitionType.LEFT_TO_RIGHT,
+          animationDuration: const Duration(milliseconds: 200),
+          gradient: const LinearGradient(colors: [Colors.deepOrange, Colors.red]),
+          selectedGradientColor: const LinearGradient(colors: [Colors.deepOrange, Colors.deepPurple]),
+          selectedTextColor: Colors.white,
+        )
       ),
     );
   }
+
 }
