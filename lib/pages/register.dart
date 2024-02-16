@@ -7,10 +7,12 @@ import 'package:provider/provider.dart';
 class RegisterPage extends StatefulWidget {
 
   final Function()? onTap;
+  final Future<String> fcmToken;
 
   const RegisterPage({
     super.key,
-    required this.onTap
+    required this.onTap,
+    required this.fcmToken
   });
 
   @override
@@ -32,11 +34,13 @@ class _RegisterPageState extends State<RegisterPage> {
     }
       
     final authService = Provider.of<AuthService>(context, listen: false);
+    String token = await widget.fcmToken;
 
     try {
       await authService.signUpWithEmailAndPassword(
         emailController.text,
-        passwordController.text
+        passwordController.text,
+        token
       );
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));

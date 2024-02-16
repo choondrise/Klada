@@ -3,7 +3,12 @@ import 'package:klada/pages/login.dart';
 import 'package:klada/pages/register.dart';
 
 class LoginOrRegister extends StatefulWidget {
-  const LoginOrRegister({super.key});
+  final Future<String> fcmToken;
+
+  const LoginOrRegister({
+    super.key,
+    required this.fcmToken
+  });
 
   @override
   State<LoginOrRegister> createState() => _LoginOrRegisterState();
@@ -24,7 +29,7 @@ class _LoginOrRegisterState extends State<LoginOrRegister> {
     if (showLoginPage) {
       return LoginPage(onTap: togglePages);
     } else {
-      return RegisterPage(onTap: togglePages);
+      return RegisterPage(onTap: togglePages, fcmToken: widget.fcmToken);
     }
   }
 }

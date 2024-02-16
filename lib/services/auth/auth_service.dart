@@ -31,7 +31,7 @@ class AuthService extends ChangeNotifier{
     return userCredential;
   }
 
-  Future<UserCredential> signUpWithEmailAndPassword(String email, String password) async {
+  Future<UserCredential> signUpWithEmailAndPassword(String email, String password, String fcmToken) async {
     UserCredential userCredential;
     
     try {
@@ -52,7 +52,7 @@ class AuthService extends ChangeNotifier{
       throw Exception(e.code);
     }
 
-    createUserInFirestore(userCredential.user?.uid, email);
+    createUserInFirestore(userCredential.user?.uid, email, fcmToken);
     return userCredential;
   }
 
@@ -62,13 +62,14 @@ class AuthService extends ChangeNotifier{
     return await _firebaseAuth.signOut();
   }
 
-  Future<void> createUserInFirestore(String? userId, String username) {
+  Future<void> createUserInFirestore(String? userId, String username, String fcmToken) {
     final user = _firestore.collection('users').doc(userId);
     // final deviceId = getDeviceId();
 
     return user.set({
       'username': username,
       'expiryDate': DateTime.now().add(const Duration(days: 30)),
+      'token': fcmToken
     //'deviceId': deviceId
     });
   }
