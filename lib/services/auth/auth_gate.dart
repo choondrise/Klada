@@ -34,6 +34,7 @@ class _AuthGateState extends State<AuthGate> {
     }
     final String username = user.email.toString();
     await authService.checkIfAdmin(username);
+    await authService.checkIfExists(username);
   }
 
   @override
@@ -60,15 +61,18 @@ class _AuthGateState extends State<AuthGate> {
               stream: firebaseAuth.authStateChanges(),
               builder:(context, snapshot) {
                 // logged in
-                if (snapshot.hasData) {            
-                  if (widget.prefs.getBool('isAdmin') ?? false) {
+                if (snapshot.hasData) {
+                  final bool isAdmin = widget.prefs.getBool('isAdmin') ?? false;
+                  final bool userExists = widget.prefs.getBool('userExists') ?? false;
+                  
+                  if (isAdmin) {
                     return const AdminHomePage();
-                  } else {
+                  } else if (userExists) {
                     return const HomePage();
+                  } else {
+                    return LoginOrRegister(fcmToken: widget.fcmToken);
                   }
-                }
-                // not logged in
-                else {
+                } else {
                   return LoginOrRegister(fcmToken: widget.fcmToken);
                 }
               },

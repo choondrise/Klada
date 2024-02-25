@@ -4,18 +4,29 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+import 'package:klada/database_manager.dart';
+import 'package:klada/notification/notification_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService extends ChangeNotifier{
 
+  final NotificationManager notificationManager = NotificationManager();
   final SharedPreferences prefs;
+  User? _user;
 
-  AuthService({
-    required this.prefs
-  });
+  AuthService({required this.prefs}) {
+    _firebaseAuth.authStateChanges().listen((User? user) {
+      _user = user;
+      notifyListeners();
+    });
+    notificationManager.initialize(this);
+  }
+
+  User? get currentUser => _user;
 
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final DatabaseManager databaseManager = DatabaseManager();
 
   Future<UserCredential> signInWithEmailAndPassword(String email, String password) async {
     UserCredential userCredential;
@@ -31,7 +42,7 @@ class AuthService extends ChangeNotifier{
     return userCredential;
   }
 
-  Future<UserCredential> signUpWithEmailAndPassword(String email, String password, String fcmToken) async {
+  Future<UserCredential> signUpWithEmailAndPassword(String email, String password) async {
     UserCredential userCredential;
     
     try {
@@ -52,7 +63,7 @@ class AuthService extends ChangeNotifier{
       throw Exception(e.code);
     }
 
-    createUserInFirestore(userCredential.user?.uid, email, fcmToken);
+    databaseManager.createUserInFirestore(userCredential.user?.uid, email, notificationManager);
     return userCredential;
   }
 
@@ -60,18 +71,6 @@ class AuthService extends ChangeNotifier{
     DefaultCacheManager().emptyCache();
     prefs.setBool('isAdmin', false);
     return await _firebaseAuth.signOut();
-  }
-
-  Future<void> createUserInFirestore(String? userId, String username, String fcmToken) {
-    final user = _firestore.collection('users').doc(userId);
-    // final deviceId = getDeviceId();
-
-    return user.set({
-      'username': username,
-      'expiryDate': DateTime.now().add(const Duration(days: 30)),
-      'token': fcmToken
-    //'deviceId': deviceId
-    });
   }
 
   Future<void> checkIfAdmin(username) async {
@@ -84,19 +83,9 @@ class AuthService extends ChangeNotifier{
     return querySnapshot.size == 1;
   }
 
-/*
-  Future<String> getDeviceId() async {
-    String deviceId = '';
-    final deviceInfo = DeviceInfoPlugin();
+  Future<void> checkIfExists(username) async {
+    QuerySnapshot querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
+    prefs.setBool('userExists', querySnapshot.size > 0);
+  }
 
-    if (Platform.isAndroid) {
-      final androidInfo = await deviceInfo.androidInfo;
-      deviceId = androidInfo.androidId; // Unique Android ID
-    } else if (Platform.isIOS) {
-      final iosInfo = await deviceInfo.iosInfo;
-      deviceId = iosInfo.identifierForVendor; // Unique iOS ID
-    }
-
-    return deviceId;
-  }*/
 }

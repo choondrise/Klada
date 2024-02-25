@@ -29,7 +29,7 @@ class _LoginOrRegisterState extends State<LoginOrRegister> {
     if (showLoginPage) {
       return LoginPage(onTap: togglePages);
     } else {
-      return RegisterPage(onTap: togglePages, fcmToken: widget.fcmToken);
+      return RegisterPage(onTap: togglePages);
     }
   }
 }
