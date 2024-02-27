@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/user_bubble.dart';
 import 'package:klada/components/whitelist_user_bubble.dart';
 
@@ -182,8 +183,11 @@ class _UsersPageState extends State<UsersPage> {
           return const Text("Ucitavanje...");
         }
 
-        return ListView(
-          children: snapshot.data!.docs.map((document) => _buildUserItem(document)).toList(),
+        return ScrollConfiguration(
+          behavior: NoGlowScrollBehavior(),
+          child: ListView(
+            children: snapshot.data!.docs.map((document) => _buildUserItem(document)).toList(),
+          ),
         );
       }
     );
@@ -225,8 +229,11 @@ class _UsersPageState extends State<UsersPage> {
           return const Text("Ucitavanje...");
         }
 
-        return ListView(
-          children: snapshot.data!.docs.map((document) => _buildWhitelistUserItem(document)).toList(),
+        return ScrollConfiguration(
+          behavior: NoGlowScrollBehavior(),
+          child: ListView(
+            children: snapshot.data!.docs.map((document) => _buildWhitelistUserItem(document)).toList(),
+          ),
         );
       }
     );

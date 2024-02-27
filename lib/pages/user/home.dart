@@ -1,11 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/custom_card.dart';
+import 'package:klada/notification/notification_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({
+    super.key
+  });
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -14,6 +17,14 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
 
   final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+  final NotificationManager notificationManager = NotificationManager();
+
+  @override
+  void initState() {
+    super.initState();
+    AuthService authService = Provider.of<AuthService>(context, listen: false);
+    notificationManager.initialize(authService);
+  }
 
   void signOut() {
     final authService = Provider.of<AuthService>(context, listen: false);

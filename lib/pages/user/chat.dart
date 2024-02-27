@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:klada/components/chat_bubble.dart';
+import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/image_display_screen.dart';
 import 'package:klada/services/chat_service.dart';
 
@@ -66,8 +67,11 @@ class _ChatPageState extends State<ChatPage> {
           return const Text("Ucitavanje...");
         }
 
-        return ListView(
-          children: snapshot.data!.docs.map((document) => _buildMessageItem(document)).toList(),
+        return ScrollConfiguration(
+          behavior: NoGlowScrollBehavior(),
+          child: ListView(
+            children: snapshot.data!.docs.map((document) => _buildMessageItem(document)).toList(),
+          ),
         );
       }
     );

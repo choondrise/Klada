@@ -3,11 +3,9 @@ import 'package:klada/pages/login.dart';
 import 'package:klada/pages/register.dart';
 
 class LoginOrRegister extends StatefulWidget {
-  final Future<String> fcmToken;
 
   const LoginOrRegister({
     super.key,
-    required this.fcmToken
   });
 
   @override

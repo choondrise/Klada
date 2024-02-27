@@ -4,6 +4,16 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:klada/database_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
 
+void backgroundNotificationHandler(NotificationResponse notificationResponse) async {
+    try {
+      if (notificationResponse.payload != null && notificationResponse.payload!.isNotEmpty) {
+
+      } else {}
+    } catch (e) {}
+  
+    return;
+  }
+
 class NotificationManager {
 
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -49,7 +59,7 @@ class NotificationManager {
 
     User? user = authService.currentUser;
 
-    firebaseMessaging.getToken().then((token) {
+    await firebaseMessaging.getToken().then((token) {
       databaseManager.setFieldForUsername(user!.email.toString(), 'token', token.toString());
     });
 
@@ -59,17 +69,7 @@ class NotificationManager {
   }
 
   Future<String> retrieveFCMToken() async {
-    return (await FirebaseMessaging.instance.getToken())!;
-  }
-
-  void backgroundNotificationHandler(NotificationResponse notificationResponse) async {
-    try {
-      if (notificationResponse.payload != null && notificationResponse.payload!.isNotEmpty) {
-
-      } else {}
-    } catch (e) {}
-  
-    return;
+    return (await firebaseMessaging.getToken())!;
   }
 
   void notificationHandler(details) {

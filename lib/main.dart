@@ -66,7 +66,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AuthGate(prefs: widget.prefs, fcmToken: notificationManager.retrieveFCMToken()),
+      home: AuthGate(prefs: widget.prefs),
       routes: {
         '/home': (context) => const HomePage(),
         '/forum': (context) => const ChatPage(pageName: 'forum'),

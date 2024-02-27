@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:klada/components/custom_button.dart';
+import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
@@ -52,77 +53,80 @@ class _RegisterPageState extends State<RegisterPage> {
         child: Center(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 25.0),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // logo 
-                  const Icon(
-                    Icons.analytics,
-                    size: 120,
-                    color: Colors.red,
-                  ),
-                    
-                  // application name
-                  const Text(
-                    "Betting 11",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold
+            child: ScrollConfiguration(
+              behavior: NoGlowScrollBehavior(),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // logo 
+                    const Icon(
+                      Icons.analytics,
+                      size: 120,
+                      color: Colors.red,
                     ),
-                  ),
-            
-                  const SizedBox(height: 50),
                       
-                  // email input field
-                  CustomTextField(
-                    controller: emailController, 
-                    hintText: 'Email', 
-                    obscureText: false
-                  ),
-                      
-                  const SizedBox(height: 25),
-            
-                  // password input field
-                  CustomTextField(
-                    controller: passwordController, 
-                    hintText: 'Password', 
-                    obscureText: true
-                  ),
-            
-                  const SizedBox(height: 25),
-            
-                  // confirm password input field
-                  CustomTextField(
-                    controller: confirmPasswordController, 
-                    hintText: 'Confirm password', 
-                    obscureText: true
-                  ),
-            
-                  const SizedBox(height: 25),
-            
-                  // login button
-                  CustomButton(onTap: signUp, text: 'Sign Up'),
-            
-                  const SizedBox(height: 25,),
-            
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text("Already a member?"),
-                      const SizedBox(width: 4),
-                      GestureDetector(
-                        onTap: widget.onTap,
-                        child: const Text(
-                          "Sign In now",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold
+                    // application name
+                    const Text(
+                      "Betting 11",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold
+                      ),
+                    ),
+              
+                    const SizedBox(height: 50),
+                        
+                    // email input field
+                    CustomTextField(
+                      controller: emailController, 
+                      hintText: 'Email', 
+                      obscureText: false
+                    ),
+                        
+                    const SizedBox(height: 25),
+              
+                    // password input field
+                    CustomTextField(
+                      controller: passwordController, 
+                      hintText: 'Password', 
+                      obscureText: true
+                    ),
+              
+                    const SizedBox(height: 25),
+              
+                    // confirm password input field
+                    CustomTextField(
+                      controller: confirmPasswordController, 
+                      hintText: 'Confirm password', 
+                      obscureText: true
+                    ),
+              
+                    const SizedBox(height: 25),
+              
+                    // login button
+                    CustomButton(onTap: signUp, text: 'Sign Up'),
+              
+                    const SizedBox(height: 25,),
+              
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text("Already a member?"),
+                        const SizedBox(width: 4),
+                        GestureDetector(
+                          onTap: widget.onTap,
+                          child: const Text(
+                            "Sign In now",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold
+                            ),
                           ),
-                        ),
-                      )
-                    ],
-                  ),
-                ],
+                        )
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

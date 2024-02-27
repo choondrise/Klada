@@ -10,12 +10,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthGate extends StatefulWidget {
   final SharedPreferences prefs;
-  final Future<String> fcmToken;
 
   const AuthGate({
     super.key,
     required this.prefs,
-    required this.fcmToken
   });
 
   @override
@@ -33,8 +31,7 @@ class _AuthGateState extends State<AuthGate> {
       return;
     }
     final String username = user.email.toString();
-    await authService.checkIfAdmin(username);
-    await authService.checkIfExists(username);
+    await authService.checkIfExistsAndAdmin(username);
   }
 
   @override
@@ -63,17 +60,17 @@ class _AuthGateState extends State<AuthGate> {
                 // logged in
                 if (snapshot.hasData) {
                   final bool isAdmin = widget.prefs.getBool('isAdmin') ?? false;
-                  final bool userExists = widget.prefs.getBool('userExists') ?? false;
+                  bool userExists = widget.prefs.getBool('userExists') ?? false;
                   
                   if (isAdmin) {
                     return const AdminHomePage();
                   } else if (userExists) {
                     return const HomePage();
                   } else {
-                    return LoginOrRegister(fcmToken: widget.fcmToken);
+                    return const LoginOrRegister();
                   }
                 } else {
-                  return LoginOrRegister(fcmToken: widget.fcmToken);
+                  return const LoginOrRegister();
                 }
               },
             ),

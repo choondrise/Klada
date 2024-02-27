@@ -19,7 +19,6 @@ class AuthService extends ChangeNotifier{
       _user = user;
       notifyListeners();
     });
-    notificationManager.initialize(this);
   }
 
   User? get currentUser => _user;
@@ -30,7 +29,7 @@ class AuthService extends ChangeNotifier{
 
   Future<UserCredential> signInWithEmailAndPassword(String email, String password) async {
     UserCredential userCredential;
-    await checkIfAdmin(email);
+    await checkIfExistsAndAdmin(email);
 
     try {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
@@ -63,7 +62,7 @@ class AuthService extends ChangeNotifier{
       throw Exception(e.code);
     }
 
-    databaseManager.createUserInFirestore(userCredential.user?.uid, email, notificationManager);
+    await databaseManager.createUserInFirestore(userCredential.user?.uid, email, notificationManager);
     return userCredential;
   }
 
@@ -73,19 +72,15 @@ class AuthService extends ChangeNotifier{
     return await _firebaseAuth.signOut();
   }
 
-  Future<void> checkIfAdmin(username) async {
+  Future<void> checkIfExistsAndAdmin(username) async {
     QuerySnapshot querySnapshot = await _firestore.collection('admins').where('username', isEqualTo: username).get();
     prefs.setBool('isAdmin', querySnapshot.size > 0);
+    querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
+    prefs.setBool('userExists', querySnapshot.size > 0);
   }
 
   Future<bool> checkIfWhitelisted(username) async {
     QuerySnapshot querySnapshot = await _firestore.collection('whitelist').where('username', isEqualTo: username).get();
     return querySnapshot.size == 1;
   }
-
-  Future<void> checkIfExists(username) async {
-    QuerySnapshot querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
-    prefs.setBool('userExists', querySnapshot.size > 0);
-  }
-
 }

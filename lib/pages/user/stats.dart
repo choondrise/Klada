@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class StatsPage extends StatefulWidget {
@@ -77,18 +78,21 @@ class _StatsPageState extends State<StatsPage> {
         appBar: AppBar(
         backgroundColor: Colors.red,
         foregroundColor: Colors.black,
-        title: const Text("Statistika", style: const TextStyle(color: Colors.black),),
+        title: const Text("Statistika", style: TextStyle(color: Colors.black),),
         centerTitle: true,
       ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Align(
-              alignment: Alignment.center,
-              child: Column(
-                children: [
-                  _getData(),
-                ],
+        body: ScrollConfiguration(
+          behavior: NoGlowScrollBehavior(),
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Align(
+                alignment: Alignment.center,
+                child: Column(
+                  children: [
+                    _getData(),
+                  ],
+                ),
               ),
             ),
           ),
