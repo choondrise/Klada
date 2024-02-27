@@ -46,7 +46,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
               const SizedBox(height: 25),
 
               CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/rules');
+                Navigator.pushNamed(context, '/admin_rules');
               }, text: "Pravila"),
               const SizedBox(height: 25),
 

@@ -78,7 +78,8 @@ class _MyAppState extends State<MyApp> {
         '/admin_forum': (context) => const AdminChatPage(pageName: 'forum'),
         '/admin_home': (context) => const AdminHomePage(),
         '/admin_stats': (context) => const AdminStatsPage(),
-        '/admin_news': (context) => const AdminChatPage(pageName: 'news')
+        '/admin_news': (context) => const AdminChatPage(pageName: 'news'),
+        '/admin_rules': (context) => const AdminChatPage(pageName: 'rules'),
       }
     );
   }
