@@ -16,7 +16,6 @@ initialize_app(cred)
 db = firestore.client()
 firebase_functions.options.set_global_options(max_instances=10)
 
-# @on_document_created(document="messages/{parentDocId}/messages/{messageId}")
 def messaging_function(data, context):
     source = context.resource.split("/")[6]
     tokens = []
@@ -25,7 +24,8 @@ def messaging_function(data, context):
     for doc in snapshot:
         user_data = doc.to_dict()
         if 'token' in user_data:
-            tokens.append(user_data['token'])
+            if user_data.get('notificationSettings', {}).get(source, False):
+                tokens.append(user_data['token'])
 
     try:
         message = messaging.Message(
@@ -41,30 +41,3 @@ def messaging_function(data, context):
             print('Successfully sent message:', response)
     except Exception as e:
         print('Error sending notification:', e)
-
-
-def send_expiry_notifications(data, context):
-    # Calculate the date 7 days from now
-    expiry_date_threshold = datetime.datetime.now() + datetime.timedelta(days=7)
-
-    # Query users whose expiryDate is within the next 7 days
-    users_ref = db.collection('users').where('expiryDate', '<=', expiry_date_threshold).get()
-
-    # Send push notifications to these users
-    for user in users_ref:
-        user_data = user.to_dict()
-        user_id = user.id
-        # Send push notification using Firebase Cloud Messaging
-        # Construct the message and send it to the user
-        # Example:
-        message = messaging.Message(
-            data={
-                'title': 'Subscription Expiry Reminder',
-                'body': 'Your subscription is expiring in 7 days. Please renew it.',
-            },
-            token=user_data['token']
-        )
-        # Send the message
-        messaging.send(message)
-
-    return 'Expiry notifications sent successfully.'
