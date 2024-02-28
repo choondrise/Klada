@@ -32,28 +32,47 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<Widget> _buildListView() async {
     await initNotificationSettings();
-    return ScrollConfiguration(
-      behavior: NoGlowScrollBehavior(),
-      child: ListView.builder(
-        itemCount: chatRooms.length,
-        itemBuilder: (context, index) {
-          final room = chatRooms[index];
-          final roomName = chatNames[index];
-          return ListTile(
-            title: Text(roomName),
-            trailing: Switch(
-              activeColor: Colors.deepOrange,
-              value: notificationSettings[room] ?? false,
-              onChanged: (value) async {
-                setState(() {
-                  notificationSettings[room] = value;
-                });
-                await databaseManager.setNotificationSettings(userId!, room, value);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 30),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8.0),
+          child: Text(
+            'Obavijesti',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Expanded(
+          child: ScrollConfiguration(
+            behavior: NoGlowScrollBehavior(),
+            child: ListView.builder(
+              itemCount: chatRooms.length,
+              itemBuilder: (context, index) {
+                final room = chatRooms[index];
+                final roomName = chatNames[index];
+                return ListTile(
+                  title: Text(roomName),
+                  trailing: Switch(
+                    activeColor: Colors.deepOrange,
+                    value: notificationSettings[room] ?? false,
+                    onChanged: (value) async {
+                      setState(() {
+                        notificationSettings[room] = value;
+                      });
+                      await databaseManager.setNotificationSettings(userId!, room, value);
+                    },
+                  ),
+                );
               },
             ),
-          );
-        },
-      ),
+          ),
+        ),
+      ],
     );
   }
 
