@@ -9,6 +9,7 @@ from firebase_functions.firestore_fn import (
 )
 from firebase_admin import initialize_app, credentials, firestore, messaging
 import firebase_functions
+import time
 
 cred = credentials.ApplicationDefault()
 initialize_app(cred)

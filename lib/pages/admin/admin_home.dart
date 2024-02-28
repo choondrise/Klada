@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:klada/components/custom_button.dart';
+import 'package:klada/services/auth/auth_service.dart';
+import 'package:provider/provider.dart';
 
 class AdminHomePage extends StatefulWidget {
   const AdminHomePage({super.key});
@@ -10,17 +12,18 @@ class AdminHomePage extends StatefulWidget {
 
 class _AdminHomePageState extends State<AdminHomePage> {
 
+  void signOut() {
+    final authService = Provider.of<AuthService>(context, listen: false);
+    authService.signOut();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
           title: const Text("Betting 11", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
           actions: [
-            IconButton(
-              onPressed: () {
-                Navigator.pushNamed(context, '/settings');
-              }, 
-              icon: const Icon(Icons.settings, color: Colors.black,))
+            IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.black,))
           ],
           backgroundColor: Colors.white
       ),
