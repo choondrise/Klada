@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:klada/components/custom_button.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
+import 'package:klada/components/snackbar_service.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
@@ -28,7 +29,7 @@ class _RegisterPageState extends State<RegisterPage> {
   // sign up user
   void signUp() async {
     if (passwordController.text != confirmPasswordController.text) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Passwords dont match!")));
+      SnackbarService.showSnackbar("Passwords do not match. Please try again.");
       return;
     }
       
@@ -40,7 +41,7 @@ class _RegisterPageState extends State<RegisterPage> {
         passwordController.text,
       );
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      SnackbarService.showSnackbar("Error while trying to sign up. Please try again.");      
     } 
   }
 

@@ -43,23 +43,18 @@ class AuthService extends ChangeNotifier{
   Future<UserCredential> signUpWithEmailAndPassword(String email, String password) async {
     UserCredential userCredential;
     
-    try {
-      bool whitelisted = await checkIfWhitelisted(email);
-      if (!whitelisted) {
-        throw FirebaseAuthException(code: "Kolko para tolko muzike");
-      }
-
-      userCredential = await _firebaseAuth.createUserWithEmailAndPassword(email: email, password: password);
-
-      final whitelist = _firestore.collection('whitelist');
-      final snapshot = await whitelist.where('username', isEqualTo: email).get();
-      final whitelistedDoc = snapshot.docs.first;
-      final whitelistedRef = whitelist.doc(whitelistedDoc.id);
-      whitelistedRef.delete();
-      
-    } on FirebaseAuthException catch (e) {
-      throw Exception(e.code);
+    bool whitelisted = await checkIfWhitelisted(email);
+    if (!whitelisted) {
+      throw FirebaseAuthException(code: "Kolko para tolko muzike");
     }
+
+    userCredential = await _firebaseAuth.createUserWithEmailAndPassword(email: email, password: password);
+
+    final whitelist = _firestore.collection('whitelist');
+    final snapshot = await whitelist.where('username', isEqualTo: email).get();
+    final whitelistedDoc = snapshot.docs.first;
+    final whitelistedRef = whitelist.doc(whitelistedDoc.id);
+    whitelistedRef.delete();
 
     await databaseManager.createUserInFirestore(userCredential.user?.uid, email, notificationManager);
     return userCredential;

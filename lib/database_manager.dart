@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/widgets.dart';
+import 'package:klada/components/snackbar_service.dart';
 import 'package:klada/notification/notification_manager.dart';
 import 'dart:io';
 
@@ -41,7 +42,9 @@ class DatabaseManager extends ChangeNotifier{
         DocumentReference userDocRef = querySnapshot.docs.first.reference;
         await userDocRef.update({key: value});
       } else {}
-    } catch (e) {}
+    } catch (e) {
+      SnackbarService.showSnackbar("Error while trying to setup notifications. Please try again later.");
+    }
   }
 
   Future<String?> getUserIdByUsername(String username) async {
@@ -137,7 +140,7 @@ class DatabaseManager extends ChangeNotifier{
         // User with the provided email does not exist
         return false;
       }
-    } catch (error) {
+    } catch (e) {
       return false;
     }
   }

@@ -4,16 +4,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:klada/database_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
 
-void backgroundNotificationHandler(NotificationResponse notificationResponse) async {
-    try {
-      if (notificationResponse.payload != null && notificationResponse.payload!.isNotEmpty) {
-
-      } else {}
-    } catch (e) {}
-  
-    return;
-  }
-
 class NotificationManager {
 
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -33,9 +23,7 @@ class NotificationManager {
     var initializationSettings = InitializationSettings(android: androidInitialize, iOS: iOSInitialize);
 
     flutterLocalNotificationsPlugin.initialize(
-      initializationSettings, 
-      onDidReceiveBackgroundNotificationResponse: backgroundNotificationHandler,
-      onDidReceiveNotificationResponse: notificationHandler,
+      initializationSettings
     );
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
@@ -71,15 +59,4 @@ class NotificationManager {
   Future<String> retrieveFCMToken() async {
     return (await firebaseMessaging.getToken())!;
   }
-
-  void notificationHandler(details) {
-    try {
-      if (details.payload != null && details.payload!.isNotEmpty) {
-
-      } else {}
-    } catch (e) {}
-  
-    return;
-  }
-
 }
