@@ -74,7 +74,7 @@ class _MyAppState extends State<MyApp> {
         '/stats': (context) => const StatsPage(),
         '/rules': (context) => const ChatPage(pageName: 'rules',),
         '/users': (context) => const UsersPage(),
-        '/settings': (context) => SettingsPage(prefs: widget.prefs),
+        '/settings': (context) => const SettingsPage(),
         '/admin_forum': (context) => const AdminChatPage(pageName: 'forum'),
         '/admin_home': (context) => const AdminHomePage(),
         '/admin_stats': (context) => const AdminStatsPage(),

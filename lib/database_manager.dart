@@ -14,7 +14,12 @@ class DatabaseManager extends ChangeNotifier{
     return user.set({
       'username': username,
       'expiryDate': DateTime.now().add(const Duration(days: 30)),
-      'token': fcmToken
+      'token': fcmToken,
+      'notificationSettings': {
+        'forum': true,
+        'news': true,
+        'rules': true
+      },
     //'deviceId': deviceId
     });
   }
@@ -55,6 +60,39 @@ class DatabaseManager extends ChangeNotifier{
     } catch (e) {
       // Error occurred
       return null;
+    }
+  }
+
+  Future<Map<String, bool>> getNotificationSettings(String userId) async {
+    try {
+      final DocumentReference userRef = _firestore.collection('users').doc(userId);
+      final DocumentSnapshot userSnapshot = await userRef.get();
+      final Map<String, dynamic>? data = userSnapshot.data() as Map<String, dynamic>?;
+
+      // Get existing notification settings or initialize an empty map
+      final Map<String, bool> notificationSettings = data != null && data.containsKey('notificationSettings')
+          ? Map<String, bool>.from(data['notificationSettings'])
+          : {};
+      
+      return notificationSettings;
+    } catch (e) {
+      // Error occurred, return an empty map
+      // print('Error getting notification settings: $e');
+      return {};
+    }
+  }
+
+  Future<void> setNotificationSettings(String userId, String room, bool value) async {
+    try {
+      final DocumentReference userRef = _firestore.collection('users').doc(userId);
+
+      // Update the notification settings for the specified room directly in Firestore
+      await userRef.update({
+        'notificationSettings.$room': value,
+      });
+    } catch (e) {
+      // Handle error
+      // print('Error setting notification settings: $e');
     }
   }
 

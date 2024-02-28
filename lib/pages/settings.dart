@@ -1,73 +1,89 @@
 import 'package:flutter/material.dart';
+import 'package:klada/components/custom_scroll_behavior.dart';
+import 'package:klada/database_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsPage extends StatefulWidget {
-  final SharedPreferences prefs;
-
-  const SettingsPage({
-    super.key,
-    required this.prefs
-  });
+  const SettingsPage({Key? key}) : super(key: key);
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  bool isDarkMode = false;
-  bool followSystem = false;
-  bool receiveNotifications = true;
 
-  void signOut() {
-    // get auth service
-    Navigator.pop(context, '/settings');
-    final authService = Provider.of<AuthService>(context, listen: false);
-    authService.signOut();
+  final DatabaseManager databaseManager = DatabaseManager();
+  String? userId;
+  late AuthService authService;
+
+  // Define a list to hold the chat room names
+  final List<String> chatRooms = ['forum', 'news', 'rules'];
+  final List<String> chatNames = ['Forum', 'News', 'Rules'];
+
+  // Define a map to store the notification settings for each chat room
+  Map<String, bool> notificationSettings = {};
+
+  Future<void> initNotificationSettings() async {
+    authService = Provider.of<AuthService>(context, listen: false);
+    userId = await databaseManager.getUserIdByUsername(authService.currentUser!.email!);
+    notificationSettings = await databaseManager.getNotificationSettings(userId!);
   }
 
-  void initPrefs() {
-    if (widget.prefs.getBool('notifications') == null) {
-      widget.prefs.setBool('notifications', receiveNotifications);
-    } else {
-      receiveNotifications = widget.prefs.getBool('notifications')!;
-    }
+  Future<Widget> _buildListView() async {
+    await initNotificationSettings();
+    return ScrollConfiguration(
+      behavior: NoGlowScrollBehavior(),
+      child: ListView.builder(
+        itemCount: chatRooms.length,
+        itemBuilder: (context, index) {
+          final room = chatRooms[index];
+          final roomName = chatNames[index];
+          return ListTile(
+            title: Text(roomName),
+            trailing: Switch(
+              activeColor: Colors.deepOrange,
+              value: notificationSettings[room] ?? false,
+              onChanged: (value) async {
+                setState(() {
+                  notificationSettings[room] = value;
+                });
+                await databaseManager.setNotificationSettings(userId!, room, value);
+              },
+            ),
+          );
+        },
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    initPrefs();
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.red,
-        foregroundColor: Colors.black,
-        // titleTextStyle: Theme.of(context).appBarTheme.titleTextStyle,
-        title: const Text('Postavke', style: TextStyle(color: Colors.black),),
-        centerTitle: true,
-        actions: [
-          IconButton(onPressed: signOut, icon: const Icon(Icons.logout))
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: <Widget>[
-            ListTile(
-              title: const Text('Obavijesti'),
-              trailing: Switch(
-                activeColor: Colors.amberAccent,
-                value: receiveNotifications,
-                onChanged: (value) {
-                  setState(() {
-                    receiveNotifications = value;
-                  });
+    return FutureBuilder<Widget>(
+      future: _buildListView(),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          // Show an error message if the future throws an error
+          return Center(child: Text('Error: ${snapshot.error}'));
+        } else {
+          // Return the widget built from the future result
+          return Scaffold(
+            appBar: AppBar(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.black,
+              title: const Text("Postavke", style: TextStyle(color: Colors.black),),
+              centerTitle: true,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  Navigator.pop(context);
                 },
               ),
-            )
-          ],
-        ),
-      ),
+            ),
+            body: snapshot.data,
+          );
+        }
+      },
     );
   }
 }
