@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:klada/components/snackbar_service.dart';
 import 'package:klada/firebase_options.dart';
 import 'package:klada/notification/notification_manager.dart';
 import 'package:klada/pages/admin/admin_chat.dart';
@@ -66,6 +67,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: SnackbarService.scaffoldMessengerKey,
       home: AuthGate(prefs: widget.prefs),
       routes: {
         '/home': (context) => const HomePage(),

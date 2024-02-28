@@ -1,15 +1,18 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:klada/notification/notification_manager.dart';
+import 'dart:io';
+
 
 class DatabaseManager extends ChangeNotifier{
   
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<void> createUserInFirestore(String? userId, String username, NotificationManager notificationManager) {
+  Future<void> createUserInFirestore(String? userId, String username, NotificationManager notificationManager) async {
     final user = _firestore.collection('users').doc(userId);
-    String fcmToken = notificationManager.retrieveFCMToken().toString();
-    // final deviceId = getDeviceId();
+    String fcmToken = (await notificationManager.retrieveFCMToken()).toString();
+    final deviceId = await getDeviceId();
 
     return user.set({
       'username': username,
@@ -20,7 +23,7 @@ class DatabaseManager extends ChangeNotifier{
         'news': true,
         'rules': true
       },
-    //'deviceId': deviceId
+      'deviceId': deviceId,
     });
   }
 
@@ -96,19 +99,46 @@ class DatabaseManager extends ChangeNotifier{
     }
   }
 
-  /*
+  
   Future<String> getDeviceId() async {
     String deviceId = '';
     final deviceInfo = DeviceInfoPlugin();
 
+    // TODO: check if this is the correct unique device ID
     if (Platform.isAndroid) {
       final androidInfo = await deviceInfo.androidInfo;
-      deviceId = androidInfo.androidId; // Unique Android ID
+      deviceId = androidInfo.id; // Unique Android ID
     } else if (Platform.isIOS) {
       final iosInfo = await deviceInfo.iosInfo;
-      deviceId = iosInfo.identifierForVendor; // Unique iOS ID
+      deviceId = iosInfo.identifierForVendor!; // Unique iOS ID
     }
 
     return deviceId;
-  }*/
+  }
+
+  Future<bool> checkDeviceId(String username) async {
+    String deviceId = await getDeviceId();
+
+    try {
+      // Access Firestore collection containing user data
+      CollectionReference users = FirebaseFirestore.instance.collection('users');
+
+      // Query for the user with the provided email
+      QuerySnapshot querySnapshot = await users.where('username', isEqualTo: username).get();
+
+      // Check if the user exists
+      if (querySnapshot.docs.isNotEmpty) {
+        // Retrieve the user document
+        var userData = querySnapshot.docs.first.data() as Map<String, dynamic>;
+
+        // Check if the stored deviceId matches the provided one
+        return userData['deviceId'] == deviceId;
+      } else {
+        // User with the provided email does not exist
+        return false;
+      }
+    } catch (error) {
+      return false;
+    }
+  }
 }

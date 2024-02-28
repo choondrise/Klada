@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:klada/components/custom_button.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
+import 'package:klada/components/snackbar_service.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +32,7 @@ class _LoginPageState extends State<LoginPage> {
     try {
       await authService.signInWithEmailAndPassword(emailController.text, passwordController.text);
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      SnackbarService.showSnackbar("Can't log in from multiple devices.");
     }
   }
 

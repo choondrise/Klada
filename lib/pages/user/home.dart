@@ -37,7 +37,7 @@ class _HomePageState extends State<HomePage> {
     String username = authService.currentUser!.email.toString();
     return Scaffold(
       appBar: AppBar(
-        title: Text('Betting 11 $username', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),), 
+        title: Text('Betting 11 / $username', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),), 
         actions: [
           IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.black,))
         ], 

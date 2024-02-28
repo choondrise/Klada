@@ -1,12 +1,11 @@
-// import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
-// import 'package:device_info/device_info.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:klada/database_manager.dart';
 import 'package:klada/notification/notification_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 
 class AuthService extends ChangeNotifier{
 
@@ -30,12 +29,12 @@ class AuthService extends ChangeNotifier{
   Future<UserCredential> signInWithEmailAndPassword(String email, String password) async {
     UserCredential userCredential;
     await checkIfExistsAndAdmin(email);
+    bool deviceIdCheck = await databaseManager.checkDeviceId(email);
 
-    try {
+    if (deviceIdCheck) {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
-    } on FirebaseAuthException catch (e) {
-      // isAdmin = false;
-      throw Exception(e.code);
+    } else {
+      throw FirebaseAuthException(code: "Login error");
     }
 
     return userCredential;
