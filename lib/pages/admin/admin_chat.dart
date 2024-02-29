@@ -78,18 +78,24 @@ class _AdminChatPageState extends State<AdminChatPage> {
 
   // build message input
   Widget _buildMessageInput() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(25, 0, 15, 0),
-      child: Row(
-        children: [
-          Expanded(
-            child: CustomTextField(controller: _messageController, hintText: 'Valjaj lazne dojave', obscureText: false),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        color: Colors.grey.shade300,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+          child: Row(
+            children: [
+              IconButton(onPressed: pickImage, icon: const Icon(Icons.add_a_photo_outlined, size: 25),),
+              const SizedBox(width: 10,),
+              Expanded(
+                child: CustomTextField(controller: _messageController, hintText: 'Valjaj lazne dojave', obscureText: false),
+              ),
+              const SizedBox(width: 10,),
+              IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 25,))
+            ],
           ),
-          const SizedBox(width: 10,),
-          IconButton(onPressed: pickImage, icon: const Icon(Icons.photo, size: 30),),
-          const SizedBox(width: 10,),
-          IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 30,))
-        ],
+        ),
       ),
     );
   }
@@ -160,7 +166,7 @@ class _AdminChatPageState extends State<AdminChatPage> {
             child: _buildMessageList(),
           ),
           _buildMessageInput(),
-          const SizedBox(height: 25,)
+          // const SizedBox(height: 25,)
         ],
       ),
     );

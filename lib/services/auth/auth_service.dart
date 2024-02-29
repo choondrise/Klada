@@ -31,10 +31,12 @@ class AuthService extends ChangeNotifier{
     await checkIfExistsAndAdmin(email);
     bool deviceIdCheck = await databaseManager.checkDeviceId(email);
 
-    if (deviceIdCheck) {
+    if (prefs.getBool('isAdmin') != null && prefs.getBool('isAdmin')!) {
+      userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
+    } else if (deviceIdCheck) {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
     } else {
-      throw FirebaseAuthException(code: "Login error");
+      throw FirebaseAuthException(code: "Can't sign in from multiple devices.");
     }
 
     return userCredential;

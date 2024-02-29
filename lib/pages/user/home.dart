@@ -48,48 +48,50 @@ class _HomePageState extends State<HomePage> {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 5.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CustomCard(
-                onTap: () {
-                  Navigator.pushNamed(context, '/forum');
-                }, 
-                text: "Forum",
-                icon: Icons.forum),
-              const SizedBox(height: 5),
-      
-              CustomCard(
-                onTap: () {
-                  Navigator.pushNamed(context, '/news');
-                }, 
-                text: "Vijesti",
-                icon: Icons.article),
-              const SizedBox(height: 5),
-      
-              CustomCard(
-                onTap: () {
-                  Navigator.pushNamed(context, '/stats');
-                }, 
-                text: "Statistika",
-                icon: Icons.bar_chart),
-              const SizedBox(height: 5),
-      
-              CustomCard(
-                onTap: () {
-                  Navigator.pushNamed(context, '/rules');
-                }, 
-                text: "Pravila",
-                icon: Icons.rule),
-              const SizedBox(height: 5),
-      
-              CustomCard(
-                onTap: () {
-                  Navigator.pushNamed(context, '/settings');
-                }, 
-                text: "Postavke",
-                icon: Icons.settings),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CustomCard(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/forum');
+                  }, 
+                  text: "Forum",
+                  icon: Icons.forum),
+                const SizedBox(height: 5),
+                
+                CustomCard(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/news');
+                  }, 
+                  text: "Vijesti",
+                  icon: Icons.article),
+                const SizedBox(height: 5),
+                
+                CustomCard(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/stats');
+                  }, 
+                  text: "Statistika",
+                  icon: Icons.bar_chart),
+                const SizedBox(height: 5),
+                
+                CustomCard(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/rules');
+                  }, 
+                  text: "Pravila",
+                  icon: Icons.rule),
+                const SizedBox(height: 5),
+                
+                CustomCard(
+                  onTap: () {
+                    Navigator.pushNamed(context, '/settings');
+                  }, 
+                  text: "Postavke",
+                  icon: Icons.settings),
+              ],
+            ),
           ),
         )
       ),

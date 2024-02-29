@@ -44,7 +44,7 @@ class _ChatPageState extends State<ChatPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Text(data['senderEmail']),
+            Text(data['senderEmail'], style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black, fontSize: 15),),
             const SizedBox(height: 5),
             message,
             const SizedBox(height: 2),

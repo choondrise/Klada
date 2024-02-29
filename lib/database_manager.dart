@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/widgets.dart';
-import 'package:klada/components/snackbar_service.dart';
+import 'package:klada/services/snackbar_service.dart';
 import 'package:klada/notification/notification_manager.dart';
 import 'dart:io';
 

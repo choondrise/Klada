@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:klada/components/custom_button.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
-import 'package:klada/components/snackbar_service.dart';
+import 'package:klada/services/snackbar_service.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
