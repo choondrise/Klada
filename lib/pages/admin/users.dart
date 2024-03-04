@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/user_bubble.dart';
 import 'package:klada/components/whitelist_user_bubble.dart';
@@ -148,6 +149,9 @@ class _UsersPageState extends State<UsersPage> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(CustomColors.primaryColor),
+                    ),
                     onPressed: () {
                       _showDatePicker(data['username']);
                     },
@@ -157,6 +161,9 @@ class _UsersPageState extends State<UsersPage> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(CustomColors.primaryColor),
+                    ),
                     onPressed: () {
                       _showDeleteConfirmationDialog(context, data['username']);
                     },
@@ -206,6 +213,9 @@ class _UsersPageState extends State<UsersPage> {
           Align(
             alignment: Alignment.centerRight,
             child: ElevatedButton(
+              style: ButtonStyle(
+                backgroundColor: MaterialStateProperty.all(CustomColors.primaryColor),
+              ),
               onPressed: () {
                 _deleteUserFromWhitelist(data['username']);
               },
@@ -250,78 +260,31 @@ class _UsersPageState extends State<UsersPage> {
     List<Widget> lists = [_buildUserList(), _buildWhitelistUserList()];
     List<String> listNames = ['Aktivni', 'Whitelist'];
 
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Stack(
-          children: [
-            // Lists in PageView
-            PageView.builder(
-              controller: _pageController,
-              onPageChanged: (int page) {
-                setState(() {
-                  _currentPage = page;
-                });
-              },
-              itemCount: 2,
-              itemBuilder: (context, index) {
-                if (index == 0) {
-                  return lists[0];
-                } else {
-                  return Column(
-                    children: [
-                      Expanded(
-                        child: lists[1],
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            _showUsernameEntryDialog(context);
-                          },
-                          child: const Icon(Icons.add, size: 20),
-                        ),
-                      ),
-                      const SizedBox(height: 40,)
-                    ],
-                  );
-                }
-              },
-            ),
-            
-            Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: 30,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List<Widget>.generate(
-                  lists.length, (index) {
-                    bool isSelected = _currentPage == index;
-      
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: InkWell(
-                        onTap: () {
-                          _pageController.animateToPage(index, duration: const Duration(milliseconds: 400), curve: Curves.decelerate);
-                        },
-                        child: Text(
-                          listNames[index],
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                            decoration: isSelected ? TextDecoration.underline : TextDecoration.none,
-                          ),
-                        ),
-                      )
-                    );
-                  }
-                ),
-              ),
-            ),
-          ],
+    return DefaultTabController(
+      length: lists.length,
+      child: Scaffold(
+        backgroundColor: CustomColors.backgroundColor,
+        appBar:  TabBar(
+            tabs: List.generate(lists.length, (index) {
+              return Tab(
+                text: listNames[index],
+              );
+            }
+          ),
         ),
+        body: TabBarView(
+          children: List.generate(lists.length, (index) {
+            return lists[index];
+          }),
+        ),
+        floatingActionButton: _currentPage == 1
+            ? FloatingActionButton(
+                onPressed: () {
+                  _showUsernameEntryDialog(context);
+                },
+                child: const Icon(Icons.add),
+              )
+            : null,
       ),
     );
   }

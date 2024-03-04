@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:klada/components/custom_button.dart';
+import 'package:klada/components/colors.dart';
+import 'package:klada/pages/admin/admin_chat.dart';
+import 'package:klada/pages/admin/admin_stats.dart';
+import 'package:klada/pages/admin/users.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +15,17 @@ class AdminHomePage extends StatefulWidget {
 
 class _AdminHomePageState extends State<AdminHomePage> {
 
+  int _selectedIndex = 2;
+
+
+  final List<Widget> _pages = [
+    const AdminChatPage(pageName: "news"),
+    const AdminStatsPage(),
+    const AdminChatPage(pageName: "forum"),
+    const AdminChatPage(pageName: "rules"),
+    const UsersPage(),
+  ];
+
   void signOut() {
     final authService = Provider.of<AuthService>(context, listen: false);
     authService.signOut();
@@ -20,46 +34,54 @@ class _AdminHomePageState extends State<AdminHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: CustomColors.backgroundColor,
       appBar: AppBar(
-          title: const Text("Betting 11", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
-          actions: [
-            IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.black,))
-          ],
-          backgroundColor: Colors.white
+        title: const Text('Betting 11 / Admin', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),), 
+        actions: [
+          IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.white,))
+        ], 
+        backgroundColor: CustomColors.primaryColor,
+        foregroundColor: Colors.white,
+        centerTitle: true,
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 100.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/admin_forum');
-              }, text: "Forum"),
-              const SizedBox(height: 25),
-
-              CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/admin_news');
-              }, text: "Vijesti"),
-              const SizedBox(height: 25),
-
-              CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/admin_stats');
-              }, text: "Statistika"),
-              const SizedBox(height: 25),
-
-              CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/admin_rules');
-              }, text: "Pravila"),
-              const SizedBox(height: 25),
-
-              CustomButton(onTap: () {
-                Navigator.pushNamed(context, '/users');
-              }, text: "Korisnici"),
-              const SizedBox(height: 25),
-            ],
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _pages
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: CustomColors.primaryColor,
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.white.withOpacity(0.5),
+        showUnselectedLabels: true,
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.article,),
+            label: 'Vijesti',
           ),
-        )
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bar_chart),
+            label: 'Statistika',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.forum),
+            label: 'Forumi',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.rule),
+            label: 'Pravila',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Korisnici',
+          ),
+        ],
       ),
     );
   }

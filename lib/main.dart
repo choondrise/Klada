@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/services/snackbar_service.dart';
 import 'package:klada/firebase_options.dart';
 import 'package:klada/notification/notification_manager.dart';
@@ -66,6 +67,12 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        primaryColor: CustomColors.primaryColor,
+        colorScheme: ColorScheme.fromSwatch().copyWith(
+          background: CustomColors.backgroundColor,
+        ),
+      ),
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: SnackbarService.scaffoldMessengerKey,
       home: AuthGate(prefs: widget.prefs),

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_button.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -40,29 +41,29 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
       stream: _firestore.collection('stats').orderBy('week').snapshots(),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+          return Center(child: Text('Error: ${snapshot.error}', style: TextStyle(color: Colors.white),));
         }
               
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(
             child: LoadingAnimationWidget.waveDots(
-              color: Colors.deepOrange,
+              color: CustomColors.primaryColor,
               size: 40,
             )
           );
         }
 
         if (!snapshot.hasData) {
-          return const Center(child: Text('No data available.'));
+          return const Center(child: Text('No data available.', style: TextStyle(color: Colors.white),));
         }
 
         final data = snapshot.data!.docs;
 
         return DataTable(
           columns: const [
-            DataColumn(label: Text('Week')),
-            DataColumn(label: Text('Success Rate')),
-            DataColumn(label: Text('Ratio')),
+            DataColumn(label: Text('Week', style: TextStyle(color: Colors.white),)),
+            DataColumn(label: Text('Success Rate', style: TextStyle(color: Colors.white),)),
+            DataColumn(label: Text('Ratio', style: TextStyle(color: Colors.white),)),
           ],
           rows: _buildRows(data, context),
         );
@@ -81,9 +82,9 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
       rows.add(
         DataRow(
           cells: [
-            DataCell(Text(week)),
-            DataCell(Text(successRate)),
-            DataCell(Text(ratio)),
+            DataCell(Text(week, style: const TextStyle(color: Colors.white),)),
+            DataCell(Text(successRate, style: const TextStyle(color: Colors.white),),),
+            DataCell(Text(ratio, style: const TextStyle(color: Colors.white),)),
           ],
           onLongPress: () {
             _showDeleteDialog(context, week);
@@ -137,6 +138,7 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: CustomColors.backgroundColor,
       body: ScrollConfiguration(
         behavior: NoGlowScrollBehavior(),
         child: SingleChildScrollView(
@@ -147,7 +149,7 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text("Statistika", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),),
+                  child: Text("Statistika", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24, color: Colors.white),),
                 ),
               ),
               _getData(),

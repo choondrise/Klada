@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:klada/components/chat_bubble.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
 import 'package:klada/components/image_display_screen.dart';
@@ -51,7 +52,7 @@ class _AdminChatPageState extends State<AdminChatPage> {
     if (data['isPicture'] == true) {
       message = ImageDisplayScreen(imageUrl: document['message']);
     } else {
-      message = ChatBubble(message: data['message'], bubbleColor: Colors.blueGrey);
+      message = ChatBubble(message: data['message'], bubbleColor: CustomColors.primaryColor);
     }
     
     return Container(
@@ -62,7 +63,7 @@ class _AdminChatPageState extends State<AdminChatPage> {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Text(data['senderEmail']),
+            Text(data['senderEmail'], style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),),
             const SizedBox(height: 5),
             GestureDetector(
               onLongPress: () {
@@ -79,20 +80,20 @@ class _AdminChatPageState extends State<AdminChatPage> {
   // build message input
   Widget _buildMessageInput() {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: const BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)),
       child: Container(
-        color: Colors.grey.shade300,
+        color: CustomColors.primaryColor,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+          padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
           child: Row(
             children: [
-              IconButton(onPressed: pickImage, icon: const Icon(Icons.add_a_photo_outlined, size: 25),),
+              IconButton(onPressed: pickImage, icon: const Icon(Icons.add_a_photo_outlined, size: 20, color: Colors.white,),),
               const SizedBox(width: 10,),
               Expanded(
                 child: CustomTextField(controller: _messageController, hintText: 'Valjaj lazne dojave', obscureText: false),
               ),
               const SizedBox(width: 10,),
-              IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 25,))
+              IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 20, color: Colors.white,))
             ],
           ),
         ),
@@ -160,6 +161,7 @@ class _AdminChatPageState extends State<AdminChatPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: CustomColors.backgroundColor,
       body: Column(
         children: [
           Expanded(

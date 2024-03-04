@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/pages/admin/admin_home.dart';
 import 'package:klada/pages/user/home.dart';
 import 'package:klada/services/auth/auth_service.dart';
@@ -43,9 +44,10 @@ class _AuthGateState extends State<AuthGate> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Scaffold(
+            backgroundColor: CustomColors.backgroundColor,
             body: Center(
               child: LoadingAnimationWidget.waveDots(
-                color: Colors.deepOrange,
+                color: CustomColors.primaryColor,
                 size: 40,
               )
             )

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_button.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
@@ -39,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade300,
+      backgroundColor: CustomColors.backgroundColor,
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -54,7 +55,7 @@ class _LoginPageState extends State<LoginPage> {
                     const Icon(
                       Icons.analytics,
                       size: 120,
-                      color: Colors.deepOrange,
+                      color: Colors.white,
                     ),
                       
                     // application name
@@ -62,7 +63,8 @@ class _LoginPageState extends State<LoginPage> {
                       "Betting 11",
                       style: TextStyle(
                         fontSize: 20,
-                        fontWeight: FontWeight.bold
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white
                       ),
                     ),
               
@@ -80,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
                     // password input field
                     CustomTextField(
                       controller: passwordController, 
-                      hintText: 'Password', 
+                      hintText: 'Lozinka', 
                       obscureText: true
                     ),
               
@@ -94,14 +96,15 @@ class _LoginPageState extends State<LoginPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text("Not a member?"),
+                        const Text("Not a member?", style: TextStyle(color: Colors.white),),
                         const SizedBox(width: 4),
                         GestureDetector(
                           onTap: widget.onTap,
                           child: const Text(
                             "Register now",
                             style: TextStyle(
-                              fontWeight: FontWeight.bold
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white
                             ),
                           ),
                         ),

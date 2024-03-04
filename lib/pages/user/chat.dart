@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:klada/components/chat_bubble.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/image_display_screen.dart';
 import 'package:klada/services/chat_service.dart';
@@ -33,7 +34,7 @@ class _ChatPageState extends State<ChatPage> {
     if (data['isPicture'] == true) {
       message = ImageDisplayScreen(imageUrl: document['message']);
     } else {
-      message = ChatBubble(message: data['message'], bubbleColor: Colors.redAccent);
+      message = ChatBubble(message: data['message'], bubbleColor: CustomColors.primaryColor);
     }
 
     return Container(
@@ -44,11 +45,11 @@ class _ChatPageState extends State<ChatPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Text(data['senderEmail'], style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black, fontSize: 15),),
+            Text(data['senderEmail'], style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 15),),
             const SizedBox(height: 5),
             message,
             const SizedBox(height: 2),
-            Text(formattedDateTime),
+            Text(formattedDateTime, style: const TextStyle(color: Colors.white)),
           ],
         ),
       ),
@@ -80,12 +81,7 @@ class _ChatPageState extends State<ChatPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.red,
-        foregroundColor: Colors.black,
-        title: Text(widget.pageName[0].toUpperCase() + widget.pageName.substring(1), style: const TextStyle(color: Colors.black),),
-        centerTitle: true,
-      ),
+      backgroundColor: CustomColors.backgroundColor,
       body: Column(
         children: [
           Expanded(

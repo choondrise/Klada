@@ -1,7 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:klada/components/custom_card.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/notification/notification_manager.dart';
+import 'package:klada/pages/settings.dart';
+import 'package:klada/pages/user/chat.dart';
+import 'package:klada/pages/user/stats.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
@@ -15,6 +18,17 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
+  int _selectedIndex = 2;
+
+
+  final List<Widget> _pages = [
+    const ChatPage(pageName: "news"),
+    const StatsPage(),
+    const ChatPage(pageName: "forum"),
+    const ChatPage(pageName: "rules"),
+    const SettingsPage(),
+  ];
 
   final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
   final NotificationManager notificationManager = NotificationManager();
@@ -36,64 +50,60 @@ class _HomePageState extends State<HomePage> {
     final authService = Provider.of<AuthService>(context, listen: false);
     String username = authService.currentUser!.email.toString();
     return Scaffold(
+      backgroundColor: CustomColors.backgroundColor,
       appBar: AppBar(
-        title: Text('Betting 11 / $username', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),), 
+        title: Text('Betting 11 / $username', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),), 
         actions: [
-          IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.black,))
+          IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.white,))
         ], 
-        backgroundColor: Colors.red,
-        foregroundColor: Colors.black,
+        backgroundColor: CustomColors.primaryColor,
+        foregroundColor: Colors.white,
         centerTitle: true,
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5.0),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CustomCard(
-                  onTap: () {
-                    Navigator.pushNamed(context, '/forum');
-                  }, 
-                  text: "Forum",
-                  icon: Icons.forum),
-                const SizedBox(height: 5),
-                
-                CustomCard(
-                  onTap: () {
-                    Navigator.pushNamed(context, '/news');
-                  }, 
-                  text: "Vijesti",
-                  icon: Icons.article),
-                const SizedBox(height: 5),
-                
-                CustomCard(
-                  onTap: () {
-                    Navigator.pushNamed(context, '/stats');
-                  }, 
-                  text: "Statistika",
-                  icon: Icons.bar_chart),
-                const SizedBox(height: 5),
-                
-                CustomCard(
-                  onTap: () {
-                    Navigator.pushNamed(context, '/rules');
-                  }, 
-                  text: "Pravila",
-                  icon: Icons.rule),
-                const SizedBox(height: 5),
-                
-                CustomCard(
-                  onTap: () {
-                    Navigator.pushNamed(context, '/settings');
-                  }, 
-                  text: "Postavke",
-                  icon: Icons.settings),
-              ],
-            ),
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _pages
+      ),
+      bottomNavigationBar: ClipRRect(
+        borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(10.0),
+            topRight: Radius.circular(10.0),
           ),
-        )
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: CustomColors.primaryColor,
+          selectedItemColor: Colors.white,
+          unselectedItemColor: Colors.white.withOpacity(0.5),
+          showUnselectedLabels: true,
+          currentIndex: _selectedIndex,
+          onTap: (index) {
+            setState(() {
+              _selectedIndex = index;
+            });
+          },
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.article,),
+              label: 'Vijesti',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.bar_chart),
+              label: 'Statistika',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.forum),
+              label: 'Forumi',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.rule),
+              label: 'Pravila',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.settings),
+              label: 'Postavke',
+            ),
+          ],
+        ),
       ),
     );
   }

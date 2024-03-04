@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -25,8 +26,8 @@ class _StatsPageState extends State<StatsPage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(
             child: LoadingAnimationWidget.waveDots(
-              color: Colors.deepOrange,
-              size: 40,
+              color: CustomColors.primaryColor,
+              size: 40
             )
           );
         }
@@ -39,9 +40,9 @@ class _StatsPageState extends State<StatsPage> {
 
         return DataTable(
           columns: const [
-            DataColumn(label: Text('Week')),
-            DataColumn(label: Text('Success Rate')),
-            DataColumn(label: Text('Ratio')),
+            DataColumn(label: Text('Week', style: TextStyle(color: Colors.white))),
+            DataColumn(label: Text('Success Rate', style: TextStyle(color: Colors.white))),
+            DataColumn(label: Text('Ratio', style: TextStyle(color: Colors.white))),
           ],
           rows: _buildRows(data, context),
         );
@@ -60,9 +61,9 @@ class _StatsPageState extends State<StatsPage> {
       rows.add(
         DataRow(
           cells: [
-            DataCell(Text(week)),
-            DataCell(Text(successRate)),
-            DataCell(Text(ratio)),
+            DataCell(Text(week, style: const TextStyle(color: Colors.white))),
+            DataCell(Text(successRate, style: const TextStyle(color: Colors.white))),
+            DataCell(Text(ratio, style: const TextStyle(color: Colors.white))),
           ]
         ),
       );
@@ -75,12 +76,7 @@ class _StatsPageState extends State<StatsPage> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(
-        backgroundColor: Colors.red,
-        foregroundColor: Colors.black,
-        title: const Text("Statistika", style: TextStyle(color: Colors.black),),
-        centerTitle: true,
-      ),
+        backgroundColor: CustomColors.backgroundColor,
         body: ScrollConfiguration(
           behavior: NoGlowScrollBehavior(),
           child: SingleChildScrollView(

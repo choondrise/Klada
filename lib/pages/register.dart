@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_button.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
@@ -49,7 +50,7 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade300,
+      backgroundColor: CustomColors.backgroundColor,
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -64,7 +65,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     const Icon(
                       Icons.analytics,
                       size: 120,
-                      color: Colors.red,
+                      color: Colors.white,
                     ),
                       
                     // application name
@@ -72,7 +73,8 @@ class _RegisterPageState extends State<RegisterPage> {
                       "Betting 11",
                       style: TextStyle(
                         fontSize: 20,
-                        fontWeight: FontWeight.bold
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white
                       ),
                     ),
               
@@ -113,14 +115,15 @@ class _RegisterPageState extends State<RegisterPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text("Already a member?"),
+                        const Text("Already a member?", style: TextStyle(color: Colors.white),),
                         const SizedBox(width: 4),
                         GestureDetector(
                           onTap: widget.onTap,
                           child: const Text(
                             "Sign In now",
                             style: TextStyle(
-                              fontWeight: FontWeight.bold
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white
                             ),
                           ),
                         )

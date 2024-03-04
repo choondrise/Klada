@@ -21,11 +21,6 @@ class ChatBubble extends StatelessWidget {
           bottomRight: Radius.circular(8),
         ),
         color: bubbleColor,
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Colors.red, Colors.orange],
-        ),
       ),
       child: Text(
         message,

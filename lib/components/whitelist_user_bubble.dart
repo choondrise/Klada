@@ -19,7 +19,7 @@ class WhitelistUserBubble extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(username, style: const TextStyle(fontSize: 18, color: Colors.black))
+          Text(username, style: const TextStyle(fontSize: 18, color: Colors.white))
         ],
       ),
     );

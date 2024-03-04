@@ -23,9 +23,9 @@ class UserBubble extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(username, style: const TextStyle(fontSize: 18, color: Colors.black)),
+          Text(username, style: const TextStyle(fontSize: 18, color: Colors.white)),
           const SizedBox(width: 10),
-          Text(DateFormat('dd/MM/yyyy').format(expiryDate.toDate()), style: const TextStyle(fontSize: 14, color: Colors.black))
+          Text(DateFormat('dd/MM/yyyy').format(expiryDate.toDate()), style: const TextStyle(fontSize: 14, color: Colors.white))
         ],
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 
 class CustomCard extends StatelessWidget {
   final void Function()? onTap;
@@ -27,17 +28,13 @@ class CustomCard extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10), // Set BorderRadius for InkWell
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Colors.redAccent, Colors.deepOrange],
-              ),
+              color: CustomColors.primaryColor
             ),
             child: Row(
               children: [
                 Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: Icon(icon, size: 40),
+                  child: Icon(icon, size: 40, color: Colors.white,),
                 ),
                 Expanded(
                   child: Padding(
@@ -51,7 +48,7 @@ class CustomCard extends StatelessWidget {
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
-                            color: Colors.black
+                            color: Colors.white
                           ),
                         ),
                       ],

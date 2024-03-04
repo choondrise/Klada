@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/database_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
@@ -43,6 +44,7 @@ class _SettingsPageState extends State<SettingsPage> {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
+              color: Colors.white,
             ),
           ),
         ),
@@ -56,9 +58,10 @@ class _SettingsPageState extends State<SettingsPage> {
                 final room = chatRooms[index];
                 final roomName = chatNames[index];
                 return ListTile(
-                  title: Text(roomName),
+                  title: Text(roomName, style: const TextStyle(color: Colors.white)),
                   trailing: Switch(
-                    activeColor: Colors.deepOrange,
+                    activeColor: CustomColors.primaryColor,
+                    inactiveThumbColor: Colors.grey.shade600,
                     value: notificationSettings[room] ?? false,
                     onChanged: (value) async {
                       setState(() {
@@ -87,18 +90,7 @@ class _SettingsPageState extends State<SettingsPage> {
         } else {
           // Return the widget built from the future result
           return Scaffold(
-            appBar: AppBar(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.black,
-              title: const Text("Postavke", style: TextStyle(color: Colors.black),),
-              centerTitle: true,
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-              ),
-            ),
+            backgroundColor: CustomColors.backgroundColor,
             body: snapshot.data,
           );
         }
