@@ -38,13 +38,19 @@ class _StatsPageState extends State<StatsPage> {
 
         final data = snapshot.data!.docs;
 
-        return DataTable(
-          columns: const [
-            DataColumn(label: Text('Week', style: TextStyle(color: Colors.white))),
-            DataColumn(label: Text('Success Rate', style: TextStyle(color: Colors.white))),
-            DataColumn(label: Text('Ratio', style: TextStyle(color: Colors.white))),
-          ],
-          rows: _buildRows(data, context),
+        return Theme(
+          data: Theme.of(context).copyWith(
+              dividerColor: Colors.white
+          ),
+          child: DataTable(
+            columns: const [
+              DataColumn(label: Text('Week', style: TextStyle(color: Colors.white))),
+              DataColumn(label: Text('Success Rate', style: TextStyle(color: Colors.white))),
+              DataColumn(label: Text('Ratio', style: TextStyle(color: Colors.white))),
+            ],
+            rows: _buildRows(data, context),
+            
+          ),
         );
       },
     );

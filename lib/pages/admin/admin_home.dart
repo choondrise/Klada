@@ -20,10 +20,10 @@ class _AdminHomePageState extends State<AdminHomePage> {
 
 
   final List<Widget> _pages = [
-    const AdminChatPage(pageName: "news"),
+    const AdminChatPage(pageName: "news", isRoom: false,),
     const AdminStatsPage(),
     const AdminForumListPage(),
-    const AdminChatPage(pageName: "rules"),
+    const AdminChatPage(pageName: "rules", isRoom: false,),
     const UsersPage(),
   ];
 

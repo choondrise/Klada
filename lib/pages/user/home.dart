@@ -24,10 +24,10 @@ class _HomePageState extends State<HomePage> {
 
 
   final List<Widget> _pages = [
-    const ChatPage(pageName: "news"),
+    const ChatPage(pageName: "news", isRoom: false,),
     const StatsPage(),
     const ForumListPage(),
-    const ChatPage(pageName: "rules"),
+    const ChatPage(pageName: "rules", isRoom: false,),
     const SettingsPage(),
   ];
 
