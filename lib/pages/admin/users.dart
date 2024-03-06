@@ -13,16 +13,30 @@ class UsersPage extends StatefulWidget {
   State<UsersPage> createState() => _UsersPageState();
 }
 
-class _UsersPageState extends State<UsersPage> {
+class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
+
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final TextEditingController _usernameController = TextEditingController();
-  final int _currentPage = 0;
-  final PageController _pageController = PageController(initialPage: 0);
+  late TabController _controller;
+  int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    
+    _controller = TabController(length: 2, vsync: this);
+    _controller.addListener(() {
+      setState(() {
+        _selectedIndex = _controller.index;
+      });
+    });
+
+  }
 
   @override
   void dispose() {
-    _pageController.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -346,21 +360,32 @@ class _UsersPageState extends State<UsersPage> {
       length: lists.length,
       child: Scaffold(
         backgroundColor: CustomColors.backgroundColor,
-        appBar:  TabBar(
-            tabs: List.generate(lists.length, (index) {
+        appBar: TabBar(
+          controller: _controller,
+          indicatorColor: CustomColors.primaryColor,
+          indicatorSize: TabBarIndicatorSize.label,
+          tabs: List.generate(
+            lists.length,
+            (index) {
               return Tab(
                 text: listNames[index],
               );
-            }
+            },
           ),
         ),
         body: TabBarView(
-          children: List.generate(lists.length, (index) {
-            return lists[index];
-          }),
+          controller: _controller,
+          children: List.generate(
+            lists.length,
+            (index) {
+              return lists[index];
+            },
+          ),
         ),
-        floatingActionButton: _currentPage == 1
+        floatingActionButton: _selectedIndex == 1
             ? FloatingActionButton(
+              foregroundColor: Colors.white,
+              backgroundColor: CustomColors.primaryColor,
                 onPressed: () {
                   _showUsernameEntryDialog(context);
                 },
