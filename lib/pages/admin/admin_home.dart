@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:klada/components/colors.dart';
 import 'package:klada/pages/admin/admin_chat.dart';
+import 'package:klada/pages/admin/admin_forum_list.dart';
 import 'package:klada/pages/admin/admin_stats.dart';
 import 'package:klada/pages/admin/users.dart';
 import 'package:klada/services/auth/auth_service.dart';
@@ -21,7 +22,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
   final List<Widget> _pages = [
     const AdminChatPage(pageName: "news"),
     const AdminStatsPage(),
-    const AdminChatPage(pageName: "forum"),
+    const AdminForumListPage(),
     const AdminChatPage(pageName: "rules"),
     const UsersPage(),
   ];

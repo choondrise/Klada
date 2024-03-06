@@ -19,8 +19,8 @@ class _SettingsPageState extends State<SettingsPage> {
   late AuthService authService;
 
   // Define a list to hold the chat room names
-  final List<String> chatRooms = ['forum', 'news', 'rules'];
-  final List<String> chatNames = ['Forum', 'News', 'Rules'];
+  final List<String> chatRooms = ['room_1', 'room_2', 'room_3', 'news', 'rules'];
+  final List<String> chatNames = ['Soba 1', 'Soba 2', 'Soba 3', 'Vijesti', 'Pravila'];
 
   // Define a map to store the notification settings for each chat room
   Map<String, bool> notificationSettings = {};

@@ -20,7 +20,9 @@ class DatabaseManager extends ChangeNotifier{
       'expiryDate': DateTime.now().add(const Duration(days: 30)),
       'token': fcmToken,
       'notificationSettings': {
-        'forum': true,
+        'room_1': true,
+        'room_2': true,
+        'room_3': true,
         'news': true,
         'rules': true
       },

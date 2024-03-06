@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/colors.dart';
 import 'package:klada/notification/notification_manager.dart';
+import 'package:klada/pages/forum_list.dart';
 import 'package:klada/pages/settings.dart';
 import 'package:klada/pages/user/chat.dart';
 import 'package:klada/pages/user/stats.dart';
@@ -25,7 +26,7 @@ class _HomePageState extends State<HomePage> {
   final List<Widget> _pages = [
     const ChatPage(pageName: "news"),
     const StatsPage(),
-    const ChatPage(pageName: "forum"),
+    const ForumListPage(),
     const ChatPage(pageName: "rules"),
     const SettingsPage(),
   ];
