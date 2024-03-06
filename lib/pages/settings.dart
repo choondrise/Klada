@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
-import 'package:klada/database_manager.dart';
+import 'package:klada/services/database_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
+import 'package:klada/services/shared_preferences_helper.dart';
 import 'package:provider/provider.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -17,10 +18,12 @@ class _SettingsPageState extends State<SettingsPage> {
   final DatabaseManager databaseManager = DatabaseManager();
   String? userId;
   late AuthService authService;
+  SharedPreferencesHelper sharedPreferencesHelper = SharedPreferencesHelper();
 
   // Define a list to hold the chat room names
   final List<String> chatRooms = ['room_1', 'room_2', 'room_3', 'news', 'rules'];
   final List<String> chatNames = ['Soba 1', 'Soba 2', 'Soba 3', 'Vijesti', 'Pravila'];
+  final List<String> premiumChatRooms = ['room_3'];
 
   // Define a map to store the notification settings for each chat room
   Map<String, bool> notificationSettings = {};
@@ -57,6 +60,9 @@ class _SettingsPageState extends State<SettingsPage> {
               itemBuilder: (context, index) {
                 final room = chatRooms[index];
                 final roomName = chatNames[index];
+                if (premiumChatRooms.contains(room) && sharedPreferencesHelper.getString('subscription') == 'basic') {
+                  return Container();
+                }
                 return ListTile(
                   title: Text(roomName, style: const TextStyle(color: Colors.white)),
                   trailing: Switch(

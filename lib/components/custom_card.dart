@@ -5,16 +5,19 @@ class CustomCard extends StatelessWidget {
   final void Function()? onTap;
   final IconData icon;
   final String text;
+  final bool isActive;
 
   const CustomCard({
     Key? key,
     required this.onTap,
     required this.text,
     required this.icon,
+    this.isActive = true,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    Color color = isActive ? Colors.white : Colors.white54;
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
@@ -34,7 +37,9 @@ class CustomCard extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: Icon(icon, size: 40, color: Colors.white,),
+                  child: isActive ? 
+                    Icon(icon, size: 40, color: Colors.white) : 
+                    const Icon(Icons.lock_rounded, size: 40, color: Colors.white54),
                 ),
                 Expanded(
                   child: Padding(
@@ -45,10 +50,10 @@ class CustomCard extends StatelessWidget {
                       children: [
                         Text(
                           text,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
-                            color: Colors.white
+                            color: color,
                           ),
                         ),
                       ],

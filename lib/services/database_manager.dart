@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:klada/services/snackbar_service.dart';
-import 'package:klada/notification/notification_manager.dart';
+import 'package:klada/services/notification_manager.dart';
 import 'dart:io';
 
 
@@ -22,11 +22,12 @@ class DatabaseManager extends ChangeNotifier{
       'notificationSettings': {
         'room_1': true,
         'room_2': true,
-        'room_3': true,
+        'room_3': false,
         'news': true,
         'rules': true
       },
       'deviceId': deviceId,
+      'subscription': 'basic'
     });
   }
 

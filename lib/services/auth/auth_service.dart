@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:klada/database_manager.dart';
-import 'package:klada/notification/notification_manager.dart';
+import 'package:klada/services/database_manager.dart';
+import 'package:klada/services/notification_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 
@@ -36,7 +36,7 @@ class AuthService extends ChangeNotifier{
     } else if (deviceIdCheck) {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
     } else {
-      throw FirebaseAuthException(code: "Can't sign in from multiple devices.");
+      throw FirebaseAuthException(code: "Prijava je moguća samo sa jednog uređaja.");
     }
 
     return userCredential;
@@ -47,7 +47,7 @@ class AuthService extends ChangeNotifier{
     
     bool whitelisted = await checkIfWhitelisted(email);
     if (!whitelisted) {
-      throw FirebaseAuthException(code: "Kolko para tolko muzike");
+      throw FirebaseAuthException(code: "Niste pretplaćeni na aplikaciju.");
     }
 
     userCredential = await _firebaseAuth.createUserWithEmailAndPassword(email: email, password: password);
@@ -71,8 +71,16 @@ class AuthService extends ChangeNotifier{
   Future<void> checkIfExistsAndAdmin(username) async {
     QuerySnapshot querySnapshot = await _firestore.collection('admins').where('username', isEqualTo: username).get();
     prefs.setBool('isAdmin', querySnapshot.size > 0);
+    if (querySnapshot.size > 0) {
+      return;
+    }
+    
     querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
     prefs.setBool('userExists', querySnapshot.size > 0);
+
+    DocumentSnapshot documentSnapshot = querySnapshot.docs.first;
+    Map<String, dynamic> data = documentSnapshot.data() as Map<String, dynamic>;
+    prefs.setString('subscription', data['subscription']);
   }
 
   Future<bool> checkIfWhitelisted(username) async {

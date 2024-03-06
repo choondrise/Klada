@@ -17,7 +17,7 @@ class _UsersPageState extends State<UsersPage> {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final TextEditingController _usernameController = TextEditingController();
-  int _currentPage = 0;
+  final int _currentPage = 0;
   final PageController _pageController = PageController(initialPage: 0);
 
   @override
@@ -44,6 +44,65 @@ class _UsersPageState extends State<UsersPage> {
         await userRef.update({'expiryDate': selectedDate});
       }
     }
+  }
+
+  Future<void> _showSubscriptionChangeDialog(BuildContext context, String username, String initialSubscription) async {
+    String selectedSubscription = initialSubscription;
+
+    return showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Promijeni pretplatu za $username'),
+          content: StatefulBuilder(
+            builder: (BuildContext context, StateSetter setState) {
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  RadioListTile<String>(
+                    title: const Text('Basic'),
+                    value: 'basic',
+                    groupValue: selectedSubscription,
+                    onChanged: (String? value) {
+                      setState(() {
+                        selectedSubscription = value!;
+                      });
+                    },
+                  ),
+                  RadioListTile<String>(
+                    title: const Text('Premium'),
+                    value: 'premium',
+                    groupValue: selectedSubscription,
+                    onChanged: (String? value) {
+                      setState(() {
+                        selectedSubscription = value!;
+                      });
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                // Perform action when the dialog is dismissed
+                Navigator.of(context).pop();
+              },
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () {
+                // Perform action when the user confirms the selection
+                _updateSubscription(username, selectedSubscription);
+                Navigator.of(context).pop();
+              },
+              child: const Text('OK'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _deleteUser(String username) async {
@@ -165,6 +224,18 @@ class _UsersPageState extends State<UsersPage> {
                       backgroundColor: MaterialStateProperty.all(CustomColors.primaryColor),
                     ),
                     onPressed: () {
+                      _showSubscriptionChangeDialog(context, data['username'], data['subscription']);
+                    },
+                    child: const Icon(Icons.payment, size: 20),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(CustomColors.primaryColor),
+                    ),
+                    onPressed: () {
                       _showDeleteConfirmationDialog(context, data['username']);
                     },
                     child: const Icon(Icons.delete, size: 20),
@@ -253,6 +324,17 @@ class _UsersPageState extends State<UsersPage> {
     _firestore.collection('whitelist').add({
       'username': username
     });
+  }
+
+  void _updateSubscription(String username, String subscription) async {
+    final querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
+
+      if (querySnapshot.docs.isNotEmpty) {
+        final userDoc = querySnapshot.docs.first;
+        final userRef = _firestore.collection('users').doc(userDoc.id);
+
+        await userRef.update({'subscription': subscription.toLowerCase()});
+      }
   }
 
   @override

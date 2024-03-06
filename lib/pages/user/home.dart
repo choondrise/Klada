@@ -1,8 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/colors.dart';
-import 'package:klada/notification/notification_manager.dart';
-import 'package:klada/pages/forum_list.dart';
+import 'package:klada/services/notification_manager.dart';
+import 'package:klada/pages/user/forum_list.dart';
 import 'package:klada/pages/settings.dart';
 import 'package:klada/pages/user/chat.dart';
 import 'package:klada/pages/user/stats.dart';
@@ -21,7 +21,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
 
   int _selectedIndex = 2;
-
 
   final List<Widget> _pages = [
     const ChatPage(pageName: "news", isRoom: false,),

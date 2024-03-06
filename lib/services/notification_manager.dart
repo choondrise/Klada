@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:klada/database_manager.dart';
+import 'package:klada/services/database_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
 
 class NotificationManager {

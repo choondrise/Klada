@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:klada/components/colors.dart';
+import 'package:klada/services/shared_preferences_helper.dart';
 import 'package:klada/services/snackbar_service.dart';
 import 'package:klada/firebase_options.dart';
-import 'package:klada/notification/notification_manager.dart';
+import 'package:klada/services/notification_manager.dart';
 import 'package:klada/pages/admin/admin_chat.dart';
 import 'package:klada/pages/admin/admin_home.dart';
 import 'package:klada/pages/admin/admin_stats.dart';
@@ -23,6 +24,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   SharedPreferences prefs = await SharedPreferences.getInstance();
+  await SharedPreferencesHelper().init(prefs);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -78,7 +80,6 @@ class _MyAppState extends State<MyApp> {
       home: AuthGate(prefs: widget.prefs),
       routes: {
         '/home': (context) => const HomePage(),
-        // '/forum': (context) => const ChatPage(pageName: 'forum'),
         '/room_1':(context) => const ChatPage(pageName: 'room_1', isRoom: true,),
         '/room_2':(context) => const ChatPage(pageName: 'room_2', isRoom: true),
         '/room_3':(context) => const ChatPage(pageName: 'room_3', isRoom: true,),

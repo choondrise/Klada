@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_button.dart';
@@ -33,7 +34,11 @@ class _LoginPageState extends State<LoginPage> {
     try {
       await authService.signInWithEmailAndPassword(emailController.text, passwordController.text);
     } catch (e) {
-      SnackbarService.showSnackbar(e.toString());
+      if (e is FirebaseAuthException) {
+        SnackbarService.showSnackbar(e.code);
+      } else {
+        SnackbarService.showSnackbar(e.toString());
+      }
     }
   }
 

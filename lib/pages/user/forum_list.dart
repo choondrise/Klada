@@ -2,12 +2,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_card.dart';
-import 'package:klada/notification/notification_manager.dart';
+import 'package:klada/services/notification_manager.dart';
 import 'package:klada/services/auth/auth_service.dart';
+import 'package:klada/services/shared_preferences_helper.dart';
+import 'package:klada/services/snackbar_service.dart';
 import 'package:provider/provider.dart';
 
 class ForumListPage extends StatefulWidget {
-  
+
   const ForumListPage({
     super.key
   });
@@ -35,6 +37,9 @@ class _ForumListPageState extends State<ForumListPage> {
 
   @override
   Widget build(BuildContext context) {
+    SharedPreferencesHelper sharedPreferencesHelper = SharedPreferencesHelper();
+    String subscription = sharedPreferencesHelper.getString('subscription');
+
     return Scaffold(
       backgroundColor: CustomColors.backgroundColor,
       body: Center(
@@ -62,13 +67,22 @@ class _ForumListPageState extends State<ForumListPage> {
                 ),
                 const SizedBox(height: 5),
 
-                CustomCard(
-                  onTap: () {
-                    Navigator.pushNamed(context, '/room_3');
-                  }, 
-                  text: "Soba - 3",
-                  icon: Icons.article
-                ),
+                subscription == 'premium' ? 
+                  CustomCard(
+                    onTap: () {
+                      Navigator.pushNamed(context, '/room_3');
+                    }, 
+                    text: "Soba - 3",
+                    icon: Icons.article,
+                  ) :
+                  CustomCard(
+                    onTap: () {
+                      SnackbarService.showSnackbar("Niste pretplaćeni na Premium paket.");
+                    }, 
+                    text: "Soba - 3",
+                    icon: Icons.article,
+                    isActive: false,
+                  ),
               ],
             ),
           ),

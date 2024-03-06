@@ -7,9 +7,7 @@ import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:klada/components/custom_text_field.dart';
 import 'package:klada/components/image_display_screen.dart';
-import 'package:klada/services/auth/auth_service.dart';
 import 'package:klada/services/chat_service.dart';
-import 'package:provider/provider.dart';
 
 class AdminChatPage extends StatefulWidget {
   
@@ -163,20 +161,12 @@ class _AdminChatPageState extends State<AdminChatPage> {
     );
   }
 
-  void signOut() {
-    final authService = Provider.of<AuthService>(context, listen: false);
-    authService.signOut();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: CustomColors.backgroundColor,
       appBar: widget.isRoom ? AppBar(
-        title: const Text('Betting 11 / Admin', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),), 
-        actions: [
-          IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.white,))
-        ], 
+        title: const Text('Betting 11 / Admin', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),),  
         backgroundColor: CustomColors.primaryColor,
         foregroundColor: Colors.white,
         centerTitle: true,
