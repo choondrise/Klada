@@ -110,7 +110,6 @@ class DatabaseManager extends ChangeNotifier{
     String deviceId = '';
     final deviceInfo = DeviceInfoPlugin();
 
-    // TODO: check if this is the correct unique device ID
     if (Platform.isAndroid) {
       final androidInfo = await deviceInfo.androidInfo;
       deviceId = androidInfo.id; // Unique Android ID
