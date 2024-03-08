@@ -52,7 +52,7 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: CustomColors.backgroundColor,
       appBar: AppBar(
-        title: Text('Betting 11 / $username', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),), 
+        title: Text('Betting 11 / $username', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white),), 
         actions: [
           IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.white,))
         ], 

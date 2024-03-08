@@ -9,23 +9,24 @@ import 'dart:io';
 class DatabaseManager extends ChangeNotifier{
   
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  Map<String, bool> defaultNotificationSettings = {
+    'room_1': true,
+    'room_2': true,
+    'room_3': false,
+    'news': true,
+    'rules': true
+  };
 
   Future<void> createUserInFirestore(String? userId, String username, NotificationManager notificationManager) async {
     final user = _firestore.collection('users').doc(userId);
     String fcmToken = (await notificationManager.retrieveFCMToken()).toString();
     final deviceId = await getDeviceId();
 
-    return user.set({
+    return await user.set({
       'username': username,
       'expiryDate': DateTime.now().add(const Duration(days: 30)),
       'token': fcmToken,
-      'notificationSettings': {
-        'room_1': true,
-        'room_2': true,
-        'room_3': false,
-        'news': true,
-        'rules': true
-      },
+      'notificationSettings': defaultNotificationSettings,
       'deviceId': deviceId,
       'subscription': 'basic'
     });
@@ -78,8 +79,12 @@ class DatabaseManager extends ChangeNotifier{
       final DocumentSnapshot userSnapshot = await userRef.get();
       final Map<String, dynamic>? data = userSnapshot.data() as Map<String, dynamic>?;
 
+      if (data == null) {
+        return defaultNotificationSettings;
+      }
+
       // Get existing notification settings or initialize an empty map
-      final Map<String, bool> notificationSettings = data != null && data.containsKey('notificationSettings')
+      final Map<String, bool> notificationSettings = data.containsKey('notificationSettings')
           ? Map<String, bool>.from(data['notificationSettings'])
           : {};
       

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:klada/services/database_manager.dart';
 import 'package:klada/services/notification_manager.dart';
+import 'package:klada/services/shared_preferences_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 
@@ -36,7 +37,7 @@ class AuthService extends ChangeNotifier{
     } else if (deviceIdCheck) {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
     } else {
-      throw FirebaseAuthException(code: "Prijava je moguća samo sa jednog uređaja.");
+      throw FirebaseAuthException(code: "Nemate pristup aplikaciji.");
     }
 
     return userCredential;
@@ -51,6 +52,8 @@ class AuthService extends ChangeNotifier{
     }
 
     userCredential = await _firebaseAuth.createUserWithEmailAndPassword(email: email, password: password);
+    prefs.setBool('userExists', true);
+    SharedPreferencesHelper().setString('userId', userCredential.user!.uid);
 
     final whitelist = _firestore.collection('whitelist');
     final snapshot = await whitelist.where('username', isEqualTo: email).get();
@@ -77,6 +80,12 @@ class AuthService extends ChangeNotifier{
     
     querySnapshot = await _firestore.collection('users').where('username', isEqualTo: username).get();
     prefs.setBool('userExists', querySnapshot.size > 0);
+
+    if (querySnapshot.size == 0) {
+      prefs.setString('subscription', 'basic');
+      return;
+    }
+
 
     DocumentSnapshot documentSnapshot = querySnapshot.docs.first;
     Map<String, dynamic> data = documentSnapshot.data() as Map<String, dynamic>;

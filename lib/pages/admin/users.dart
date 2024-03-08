@@ -67,14 +67,14 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Promijeni pretplatu za $username'),
+          title: Text('Promijeni pretplatu za $username', style: const TextStyle(color: Colors.white),),
           content: StatefulBuilder(
             builder: (BuildContext context, StateSetter setState) {
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   RadioListTile<String>(
-                    title: const Text('Basic'),
+                    title: const Text('Basic', style: TextStyle(color: Colors.white),),
                     value: 'basic',
                     groupValue: selectedSubscription,
                     onChanged: (String? value) {
@@ -84,7 +84,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                     },
                   ),
                   RadioListTile<String>(
-                    title: const Text('Premium'),
+                    title: const Text('Premium', style: TextStyle(color: Colors.white),),
                     value: 'premium',
                     groupValue: selectedSubscription,
                     onChanged: (String? value) {
@@ -103,7 +103,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                 // Perform action when the dialog is dismissed
                 Navigator.of(context).pop();
               },
-              child: const Text('Cancel'),
+              child: const Text('Cancel', style: TextStyle(color: Colors.white),),
             ),
             TextButton(
               onPressed: () {
@@ -151,17 +151,17 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
       barrierDismissible: false, // The user must tap a button to close the dialog
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Confirm Deletion'),
-          content: Text('Konfirm da se izbacuje $username?'),
+          title: const Text('Confirm Deletion', style: TextStyle(color: Colors.white),),
+          content: Text('Konfirm da se izbacuje $username?', style: const TextStyle(color: Colors.white),),
           actions: <Widget>[
             TextButton(
-              child: const Text('Nemoj brajo, nemoj'),
+              child: const Text('Nemoj brajo, nemoj', style: TextStyle(color: Colors.white),),
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
               },
             ),
             TextButton(
-              child: const Text('Reshi brata'),
+              child: const Text('Reshi brata', style: TextStyle(color: Colors.white),),
               onPressed: () {
                 // Delete the user here
                 _deleteUser(username);
@@ -179,20 +179,21 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Dodaj korisnika'),
+          title: const Text('Dodaj korisnika', style: TextStyle(color: Colors.white),),
           content: TextField(
             controller: _usernameController,
-            decoration: const InputDecoration(labelText: 'Korisnicko ime'),
+            style: const TextStyle(color: Colors.white),
+            decoration: const InputDecoration(labelText: 'Korisnicko ime', labelStyle: TextStyle(color: Colors.white54),),
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text('Kancel'),
+              child: const Text('Kancel', style: TextStyle(color: Colors.white),),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: const Text('Dodaj'),
+              child: const Text('Dodaj', style: TextStyle(color: Colors.white),),
               onPressed: () {
                 _addUser(_usernameController.text);
                 Navigator.of(context).pop();
@@ -228,7 +229,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                     onPressed: () {
                       _showDatePicker(data['username']);
                     },
-                    child: const Icon(Icons.calendar_month, size: 20),
+                    child: const Icon(Icons.calendar_month, size: 20, color: Colors.white,),
                   ),
                 ),
                 Align(
@@ -240,7 +241,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                     onPressed: () {
                       _showSubscriptionChangeDialog(context, data['username'], data['subscription']);
                     },
-                    child: const Icon(Icons.payment, size: 20),
+                    child: const Icon(Icons.payment, size: 20, color: Colors.white,),
                   ),
                 ),
                 Align(
@@ -252,7 +253,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                     onPressed: () {
                       _showDeleteConfirmationDialog(context, data['username']);
                     },
-                    child: const Icon(Icons.delete, size: 20),
+                    child: const Icon(Icons.delete, size: 20, color: Colors.white,),
                   ),
                 ),
               ],
@@ -304,7 +305,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
               onPressed: () {
                 _deleteUserFromWhitelist(data['username']);
               },
-              child: const Icon(Icons.delete, size: 20),
+              child: const Icon(Icons.delete, size: 20, color: Colors.white,),
             ),
           ),
         ],
@@ -362,6 +363,8 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
         backgroundColor: CustomColors.backgroundColor,
         appBar: TabBar(
           controller: _controller,
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white54,
           indicatorColor: CustomColors.primaryColor,
           indicatorSize: TabBarIndicatorSize.label,
           tabs: List.generate(

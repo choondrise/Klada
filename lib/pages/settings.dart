@@ -30,7 +30,8 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<void> initNotificationSettings() async {
     authService = Provider.of<AuthService>(context, listen: false);
-    userId = await databaseManager.getUserIdByUsername(authService.currentUser!.email!);
+    // userId = await databaseManager.getUserIdByUsername(authService.currentUser!.email!);
+    userId = SharedPreferencesHelper().getString('userId');
     notificationSettings = await databaseManager.getNotificationSettings(userId!);
   }
 
