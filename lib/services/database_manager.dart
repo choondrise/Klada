@@ -1,10 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:klada/services/snackbar_service.dart';
 import 'package:klada/services/notification_manager.dart';
-import 'dart:io';
-
 
 class DatabaseManager extends ChangeNotifier{
   
@@ -20,14 +17,14 @@ class DatabaseManager extends ChangeNotifier{
   Future<void> createUserInFirestore(String? userId, String username, NotificationManager notificationManager) async {
     final user = _firestore.collection('users').doc(userId);
     String fcmToken = (await notificationManager.retrieveFCMToken()).toString();
-    final deviceId = await getDeviceId();
+    // final deviceId = await getDeviceId();
 
     return await user.set({
       'username': username,
       'expiryDate': DateTime.now().add(const Duration(days: 30)),
       'token': fcmToken,
       'notificationSettings': defaultNotificationSettings,
-      'deviceId': deviceId,
+      // 'deviceId': deviceId,
       'subscription': 'basic'
     });
   }
@@ -111,6 +108,7 @@ class DatabaseManager extends ChangeNotifier{
   }
 
   
+  /*
   Future<String> getDeviceId() async {
     String deviceId = '';
     final deviceInfo = DeviceInfoPlugin();
@@ -150,5 +148,5 @@ class DatabaseManager extends ChangeNotifier{
     } catch (e) {
       return false;
     }
-  }
+  }*/
 }

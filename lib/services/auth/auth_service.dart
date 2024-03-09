@@ -30,11 +30,9 @@ class AuthService extends ChangeNotifier{
   Future<UserCredential> signInWithEmailAndPassword(String email, String password) async {
     UserCredential userCredential;
     await checkIfExistsAndAdmin(email);
-    bool deviceIdCheck = await databaseManager.checkDeviceId(email);
+    // bool deviceIdCheck = await databaseManager.checkDeviceId(email);
 
     if (prefs.getBool('isAdmin') != null && prefs.getBool('isAdmin')!) {
-      userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
-    } else if (deviceIdCheck) {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
     } else {
       throw FirebaseAuthException(code: "Nemate pristup aplikaciji.");
