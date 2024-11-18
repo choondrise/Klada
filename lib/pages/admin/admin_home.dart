@@ -4,6 +4,7 @@ import 'package:klada/pages/admin/admin_chat.dart';
 import 'package:klada/pages/admin/admin_forum_list.dart';
 import 'package:klada/pages/admin/admin_stats.dart';
 import 'package:klada/pages/admin/users.dart';
+import 'package:klada/pages/rules.dart';
 import 'package:klada/services/auth/auth_service.dart';
 import 'package:provider/provider.dart';
 
@@ -15,15 +16,16 @@ class AdminHomePage extends StatefulWidget {
 }
 
 class _AdminHomePageState extends State<AdminHomePage> {
-
   int _selectedIndex = 2;
 
-
   final List<Widget> _pages = [
-    const AdminChatPage(pageName: "news", isRoom: false,),
+    const AdminChatPage(
+      pageName: "news",
+      isRoom: false,
+    ),
     const AdminStatsPage(),
     const AdminForumListPage(),
-    const AdminChatPage(pageName: "rules", isRoom: false,),
+    const RulesPage(),
     const UsersPage(),
   ];
 
@@ -35,23 +37,28 @@ class _AdminHomePageState extends State<AdminHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CustomColors.backgroundColor,
+      backgroundColor: CustomColors.secondaryColor,
       appBar: AppBar(
-        title: const Text('Betting 11 / Admin', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),), 
+        title: const Text(
+          'Kladalytics / Admin',
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+        ),
         actions: [
-          IconButton(onPressed: signOut, icon: const Icon(Icons.logout, color: Colors.white,))
-        ], 
-        backgroundColor: CustomColors.primaryColor,
+          IconButton(
+              onPressed: signOut,
+              icon: const Icon(
+                Icons.logout,
+                color: Colors.white,
+              ))
+        ],
+        backgroundColor: CustomColors.primaryColorDark,
         foregroundColor: Colors.white,
         centerTitle: true,
       ),
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        backgroundColor: CustomColors.primaryColor,
+        backgroundColor: CustomColors.primaryColorDark,
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white.withOpacity(0.5),
         showUnselectedLabels: true,
@@ -63,7 +70,9 @@ class _AdminHomePageState extends State<AdminHomePage> {
         },
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.article,),
+            icon: Icon(
+              Icons.article,
+            ),
             label: 'Vijesti',
           ),
           BottomNavigationBarItem(

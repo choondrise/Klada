@@ -1,7 +1,9 @@
 import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:klada/components/background.dart';
 import 'package:klada/components/chat_bubble.dart';
 import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
@@ -10,15 +12,11 @@ import 'package:klada/components/image_display_screen.dart';
 import 'package:klada/services/chat_service.dart';
 
 class AdminChatPage extends StatefulWidget {
-  
   final String pageName;
   final bool isRoom;
 
-  const AdminChatPage({
-    super.key,
-    required this.pageName,
-    required this.isRoom
-  });
+  const AdminChatPage(
+      {super.key, required this.pageName, required this.isRoom});
 
   @override
   State<AdminChatPage> createState() => _AdminChatPageState();
@@ -30,7 +28,8 @@ class _AdminChatPageState extends State<AdminChatPage> {
 
   void sendMessage() async {
     if (_messageController.text.isNotEmpty) {
-      await _chatService.sendMessage(_messageController.text, widget.pageName, false);
+      await _chatService.sendMessage(
+          _messageController.text, widget.pageName, false);
       _messageController.clear();
     }
   }
@@ -55,9 +54,10 @@ class _AdminChatPageState extends State<AdminChatPage> {
     if (data['isPicture'] == true) {
       message = ImageDisplayScreen(imageUrl: document['message']);
     } else {
-      message = ChatBubble(message: data['message'], bubbleColor: CustomColors.primaryColor);
+      message = ChatBubble(
+          message: data['message'], bubbleColor: CustomColors.primaryColorDark);
     }
-    
+
     return Container(
       alignment: Alignment.centerRight,
       child: Padding(
@@ -66,7 +66,11 @@ class _AdminChatPageState extends State<AdminChatPage> {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Text(data['senderEmail'], style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),),
+            Text(
+              data['senderEmail'],
+              style: const TextStyle(
+                  fontWeight: FontWeight.bold, color: Colors.white),
+            ),
             const SizedBox(height: 5),
             GestureDetector(
               onLongPress: () {
@@ -83,20 +87,41 @@ class _AdminChatPageState extends State<AdminChatPage> {
   // build message input
   Widget _buildMessageInput() {
     return ClipRRect(
-      borderRadius: const BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)),
+      borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(10), topRight: Radius.circular(10)),
       child: Container(
         color: CustomColors.primaryColor,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
           child: Row(
             children: [
-              IconButton(onPressed: pickImage, icon: const Icon(Icons.add_a_photo_outlined, size: 20, color: Colors.white,),),
-              const SizedBox(width: 10,),
-              Expanded(
-                child: CustomTextField(controller: _messageController, hintText: 'Valjaj lazne dojave', obscureText: false),
+              IconButton(
+                onPressed: pickImage,
+                icon: const Icon(
+                  Icons.add_a_photo_outlined,
+                  size: 20,
+                  color: Colors.white,
+                ),
               ),
-              const SizedBox(width: 10,),
-              IconButton(onPressed: sendMessage, icon: const Icon(Icons.send, size: 20, color: Colors.white,))
+              const SizedBox(
+                width: 10,
+              ),
+              Expanded(
+                child: CustomTextField(
+                    controller: _messageController,
+                    hintText: 'Valjaj lazne dojave',
+                    obscureText: false),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+              IconButton(
+                  onPressed: sendMessage,
+                  icon: const Icon(
+                    Icons.send,
+                    size: 20,
+                    color: Colors.white,
+                  ))
             ],
           ),
         ),
@@ -107,24 +132,25 @@ class _AdminChatPageState extends State<AdminChatPage> {
   // build message list
   Widget _buildMessageList() {
     return StreamBuilder(
-      stream: _chatService.getMessages(widget.pageName), 
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return Text('Error${snapshot.error}');
-        }
+        stream: _chatService.getMessages(widget.pageName),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Text('Error${snapshot.error}');
+          }
 
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Text("Ucitavanje...");
-        }
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Text("Ucitavanje...");
+          }
 
-        return ScrollConfiguration(
-          behavior: NoGlowScrollBehavior(),
-          child: ListView(
-            children: snapshot.data!.docs.map((document) => _buildMessageItem(document)).toList(),
-          ),
-        );
-      }
-    );
+          return ScrollConfiguration(
+            behavior: NoGlowScrollBehavior(),
+            child: ListView(
+              children: snapshot.data!.docs
+                  .map((document) => _buildMessageItem(document))
+                  .toList(),
+            ),
+          );
+        });
   }
 
   void _deleteMessage(DocumentSnapshot document) async {
@@ -132,7 +158,8 @@ class _AdminChatPageState extends State<AdminChatPage> {
     await reference.delete();
   }
 
-  Future<void> _showDeleteConfirmationDialog(BuildContext context, DocumentSnapshot document) async {
+  Future<void> _showDeleteConfirmationDialog(
+      BuildContext context, DocumentSnapshot document) async {
     return showDialog(
       context: context,
       barrierDismissible: false, // User must tap button to close dialog
@@ -164,20 +191,31 @@ class _AdminChatPageState extends State<AdminChatPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CustomColors.backgroundColor,
-      appBar: widget.isRoom ? AppBar(
-        title: const Text('Betting 11 / Admin', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),),  
-        backgroundColor: CustomColors.primaryColor,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-      ) : null,
-      body: Column(
+      backgroundColor: CustomColors.secondaryColor,
+      appBar: widget.isRoom
+          ? AppBar(
+              title: const Text(
+                'Kladalytics / Admin',
+                style:
+                    TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              ),
+              backgroundColor: CustomColors.primaryColorDark,
+              foregroundColor: Colors.white,
+              centerTitle: true,
+            )
+          : null,
+      body: Stack(
         children: [
-          Expanded(
-            child: _buildMessageList(),
+          const BackgroundImage(),
+          Column(
+            children: [
+              Expanded(
+                child: _buildMessageList(),
+              ),
+              _buildMessageInput(),
+              // const SizedBox(height: 25,)
+            ],
           ),
-          _buildMessageInput(),
-          // const SizedBox(height: 25,)
         ],
       ),
     );

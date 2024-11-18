@@ -6,13 +6,7 @@ import 'package:klada/services/notification_manager.dart';
 class DatabaseManager extends ChangeNotifier{
   
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  Map<String, bool> defaultNotificationSettings = {
-    'room_1': true,
-    'room_2': true,
-    'room_3': false,
-    'news': true,
-    'rules': true
-  };
+  bool defaultNotificationSettings = false;
 
   Future<void> createUserInFirestore(String? userId, String username, NotificationManager notificationManager) async {
     final user = _firestore.collection('users').doc(userId);
@@ -70,7 +64,7 @@ class DatabaseManager extends ChangeNotifier{
     }
   }
 
-  Future<Map<String, bool>> getNotificationSettings(String userId) async {
+  Future<bool> getNotificationSettings(String userId) async {
     try {
       final DocumentReference userRef = _firestore.collection('users').doc(userId);
       final DocumentSnapshot userSnapshot = await userRef.get();
@@ -80,26 +74,26 @@ class DatabaseManager extends ChangeNotifier{
         return defaultNotificationSettings;
       }
 
-      // Get existing notification settings or initialize an empty map
-      final Map<String, bool> notificationSettings = data.containsKey('notificationSettings')
-          ? Map<String, bool>.from(data['notificationSettings'])
-          : {};
+      // Get existing notification settings or initialize to false
+      final bool notificationSettings = data.containsKey('notificationSettings')
+          ? (data['notificationSettings'])
+          : false;
       
       return notificationSettings;
     } catch (e) {
       // Error occurred, return an empty map
       // print('Error getting notification settings: $e');
-      return {};
+      return false;
     }
   }
 
-  Future<void> setNotificationSettings(String userId, String room, bool value) async {
+  Future<void> setNotificationSettings(String userId, bool value) async {
     try {
       final DocumentReference userRef = _firestore.collection('users').doc(userId);
 
       // Update the notification settings for the specified room directly in Firestore
       await userRef.update({
-        'notificationSettings.$room': value,
+        'notificationSettings.allowed': value,
       });
     } catch (e) {
       // Handle error

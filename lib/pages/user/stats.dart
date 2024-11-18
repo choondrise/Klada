@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:klada/components/background.dart';
 import 'package:klada/components/colors.dart';
 import 'package:klada/components/custom_scroll_behavior.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -12,7 +13,6 @@ class StatsPage extends StatefulWidget {
 }
 
 class _StatsPageState extends State<StatsPage> {
-
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   StreamBuilder<QuerySnapshot> _getData() {
@@ -22,14 +22,11 @@ class _StatsPageState extends State<StatsPage> {
         if (snapshot.hasError) {
           return Center(child: Text('Error: ${snapshot.error}'));
         }
-              
+
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(
-            child: LoadingAnimationWidget.waveDots(
-              color: CustomColors.primaryColor,
-              size: 40
-            )
-          );
+              child: LoadingAnimationWidget.waveDots(
+                  color: CustomColors.primaryColor, size: 40));
         }
 
         if (!snapshot.hasData) {
@@ -39,24 +36,26 @@ class _StatsPageState extends State<StatsPage> {
         final data = snapshot.data!.docs;
 
         return Theme(
-          data: Theme.of(context).copyWith(
-              dividerColor: Colors.white
-          ),
+          data: Theme.of(context).copyWith(dividerColor: Colors.white),
           child: DataTable(
             columns: const [
-              DataColumn(label: Text('Week', style: TextStyle(color: Colors.white))),
-              DataColumn(label: Text('Success Rate', style: TextStyle(color: Colors.white))),
-              DataColumn(label: Text('Ratio', style: TextStyle(color: Colors.white))),
+              DataColumn(
+                  label: Text('Tjedan', style: TextStyle(color: Colors.white))),
+              DataColumn(
+                  label: Text('Prolaznost',
+                      style: TextStyle(color: Colors.white))),
+              DataColumn(
+                  label: Text('Omjer', style: TextStyle(color: Colors.white))),
             ],
             rows: _buildRows(data, context),
-            
           ),
         );
       },
     );
   }
 
-  List<DataRow> _buildRows(List<QueryDocumentSnapshot> data, BuildContext context) {
+  List<DataRow> _buildRows(
+      List<QueryDocumentSnapshot> data, BuildContext context) {
     final List<DataRow> rows = [];
 
     for (final doc in data) {
@@ -65,13 +64,12 @@ class _StatsPageState extends State<StatsPage> {
       final ratio = doc['ratio'].toString();
 
       rows.add(
-        DataRow(
-          cells: [
-            DataCell(Text(week, style: const TextStyle(color: Colors.white))),
-            DataCell(Text(successRate, style: const TextStyle(color: Colors.white))),
-            DataCell(Text(ratio, style: const TextStyle(color: Colors.white))),
-          ]
-        ),
+        DataRow(cells: [
+          DataCell(Text(week, style: const TextStyle(color: Colors.white))),
+          DataCell(
+              Text(successRate, style: const TextStyle(color: Colors.white))),
+          DataCell(Text(ratio, style: const TextStyle(color: Colors.white))),
+        ]),
       );
     }
 
@@ -82,22 +80,27 @@ class _StatsPageState extends State<StatsPage> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: CustomColors.backgroundColor,
-        body: ScrollConfiguration(
-          behavior: NoGlowScrollBehavior(),
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Align(
-                alignment: Alignment.center,
-                child: Column(
-                  children: [
-                    _getData(),
-                  ],
+        backgroundColor: CustomColors.secondaryColor,
+        body: Stack(
+          children: [
+            const BackgroundImage(),
+            ScrollConfiguration(
+              behavior: NoGlowScrollBehavior(),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Column(
+                      children: [
+                        _getData(),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

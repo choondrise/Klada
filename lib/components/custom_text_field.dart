@@ -5,7 +5,7 @@ class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
   final bool obscureText;
-  
+
   const CustomTextField({
     super.key,
     required this.controller,
@@ -21,14 +21,11 @@ class CustomTextField extends StatelessWidget {
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: Colors.grey.shade200
-          )
-        ),
+            borderSide: BorderSide(color: Colors.grey.shade200)),
         focusedBorder: const OutlineInputBorder(
           borderSide: BorderSide(color: Colors.white),
         ),
-        fillColor: CustomColors.backgroundColor,
+        fillColor: CustomColors.secondaryColor,
         filled: true,
         hintText: hintText,
         hintStyle: const TextStyle(color: Colors.white54),

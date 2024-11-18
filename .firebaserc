@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "klada-6af41"
-  }
+    "default": "klada-6af41",
+    "klada": "klada-6af41"
+  },
+  "targets": {},
+  "etags": {}
 }

@@ -34,10 +34,13 @@ class AuthService extends ChangeNotifier{
 
     if (prefs.getBool('isAdmin') != null && prefs.getBool('isAdmin')!) {
       userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
+    } else if (prefs.getBool('userExists') != null && prefs.getBool('userExists')!) {
+      userCredential = await _firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
     } else {
       throw FirebaseAuthException(code: "Nemate pristup aplikaciji.");
     }
 
+    prefs.setString('userId', userCredential.user!.uid);
     return userCredential;
   }
 

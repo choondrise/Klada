@@ -30,16 +30,17 @@ class CustomCard extends StatelessWidget {
           height: 70,
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10), // Set BorderRadius for InkWell
-              color: CustomColors.primaryColor
-            ),
+                borderRadius:
+                    BorderRadius.circular(10), // Set BorderRadius for InkWell
+                color: CustomColors.primaryColorDark),
             child: Row(
               children: [
                 Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: isActive ? 
-                    Icon(icon, size: 40, color: Colors.white) : 
-                    const Icon(Icons.lock_rounded, size: 40, color: Colors.white54),
+                  child: isActive
+                      ? Icon(icon, size: 40, color: Colors.white)
+                      : const Icon(Icons.lock_rounded,
+                          size: 40, color: Colors.white54),
                 ),
                 Expanded(
                   child: Padding(

@@ -1,10 +1,11 @@
-import 'dart:ui';
+import 'package:flutter/material.dart';
 
 class CustomColors {
+  static const Color primaryColor = Color(0xff1a7f4e);
 
-  static const Color primaryColor = Color(0xff6f61e8);
+  static const Color primaryColorDark = Color(0xff1a7f4e);
 
-  static const Color secondaryColor = Color(0xff292250);
+  static const Color primaryColorBright = Color(0xff8efec3);
 
-  static const Color backgroundColor = Color(0xff1e1b38);
+  static const Color secondaryColor = Colors.black;
 }

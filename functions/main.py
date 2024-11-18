@@ -18,21 +18,21 @@ db = firestore.client()
 firebase_functions.options.set_global_options(max_instances=10)
 
 def messaging_function(data, context):
-    source = context.resource.split("/")[6]
+    # source = context.resource.split("/")[6]
     tokens = []
     users_ref = db.collection('users')
     snapshot = users_ref.get()
     for doc in snapshot:
         user_data = doc.to_dict()
         if 'token' in user_data:
-            if user_data.get('notificationSettings', {}).get(source, False):
+            if user_data['notificationSettings'] == True:
                 tokens.append(user_data['token'])
 
     try:
         message = messaging.Message(
             notification=messaging.Notification(
-                title='New message in B11',
-                body='Message from chat ' + str(source)
+                title='Nova poruka',
+                body='Novi tip za vas'
             )
         )
 
