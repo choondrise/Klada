@@ -33,3 +33,4 @@ def send_expiry_notifications(request):
         messaging.send(message)
 
     return 'Expiry notifications sent successfully.'
+    """

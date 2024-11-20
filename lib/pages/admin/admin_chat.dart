@@ -110,7 +110,8 @@ class _AdminChatPageState extends State<AdminChatPage> {
                 child: CustomTextField(
                     controller: _messageController,
                     hintText: 'Valjaj lazne dojave',
-                    obscureText: false),
+                    obscureText: false,
+                    maxLines: null,),
               ),
               const SizedBox(
                 width: 10,

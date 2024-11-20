@@ -5,12 +5,14 @@ class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
   final bool obscureText;
+  final int? maxLines;
 
   const CustomTextField({
     super.key,
     required this.controller,
     required this.hintText,
     required this.obscureText,
+    this.maxLines = 1,
   });
 
   @override
@@ -18,6 +20,8 @@ class CustomTextField extends StatelessWidget {
     return TextField(
       controller: controller,
       obscureText: obscureText,
+      maxLines: maxLines,
+      keyboardType: TextInputType.multiline,
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(

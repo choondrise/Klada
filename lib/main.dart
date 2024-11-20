@@ -93,6 +93,14 @@ class _MyAppState extends State<MyApp> {
                 pageName: 'room_3',
                 isRoom: true,
               ),
+          '/room_premium': (context) => const ChatPage(
+            pageName: 'room_premium',
+            isRoom: true,
+          ),
+          '/room_locked': (context) => const ChatPage(
+            pageName: 'room_locked',
+            isRoom: true,
+          ),
           '/admin_room_1': (context) => const AdminChatPage(
                 pageName: 'room_1',
                 isRoom: true,
@@ -105,6 +113,14 @@ class _MyAppState extends State<MyApp> {
                 pageName: 'room_3',
                 isRoom: true,
               ),
+          '/admin_room_premium': (context) => const AdminChatPage(
+                pageName: 'room_premium',
+                isRoom: true,
+          ),
+          '/admin_room_locked': (context) => const AdminChatPage(
+                pageName: 'room_locked',
+                isRoom: true,
+          ),
           '/news': (context) => const ChatPage(
                 pageName: 'news',
                 isRoom: false,

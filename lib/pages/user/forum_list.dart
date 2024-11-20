@@ -53,20 +53,34 @@ class _ForumListPageState extends State<ForumListPage> {
                       onTap: () {
                         Navigator.pushNamed(context, '/room_1');
                       },
-                      text: "Gold",
+                      text: "Gold 1 🏆💰",
                       icon: Icons.star_purple500),
                   const SizedBox(height: 5),
                   CustomCard(
                       onTap: () {
                         Navigator.pushNamed(context, '/room_2');
                       },
-                      text: "Premium",
+                      text: "Gold 2 🏆💰",
+                      icon: Icons.star_purple500),
+                  const SizedBox(height: 5),
+                  CustomCard(
+                      onTap: () {
+                        Navigator.pushNamed(context, '/room_3');
+                      },
+                      text: "Gold 3 🏆💰",
+                      icon: Icons.star_purple500),
+                  const SizedBox(height: 5),
+                  CustomCard(
+                      onTap: () {
+                        Navigator.pushNamed(context, '/room_premium');
+                      },
+                      text: "Premium 💎💰",
                       icon: Icons.workspace_premium_sharp),
                   const SizedBox(height: 5),
                   subscription == 'premium'
                       ? CustomCard(
                           onTap: () {
-                            Navigator.pushNamed(context, '/room_3');
+                            Navigator.pushNamed(context, '/room_locked');
                           },
                           text: "Diamond",
                           icon: Icons.diamond,
@@ -76,7 +90,7 @@ class _ForumListPageState extends State<ForumListPage> {
                             SnackbarService.showSnackbar(
                                 "Niste pretplaćeni na Premium paket.");
                           },
-                          text: "Diamond",
+                          text: "Locked",
                           icon: Icons.diamond,
                           isActive: false,
                         ),

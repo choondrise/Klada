@@ -48,19 +48,33 @@ class _AdminForumListPageState extends State<AdminForumListPage> {
                         onTap: () {
                           Navigator.pushNamed(context, '/admin_room_1');
                         },
-                        text: "Gold",
+                        text: "Gold 1 🏆💰",
                         icon: Icons.star_purple500),
                     const SizedBox(height: 5),
                     CustomCard(
                         onTap: () {
                           Navigator.pushNamed(context, '/admin_room_2');
                         },
-                        text: "Premium",
-                        icon: Icons.workspace_premium_sharp),
+                        text: "Gold 2 🏆💰",
+                        icon: Icons.star_purple500),
                     const SizedBox(height: 5),
                     CustomCard(
                         onTap: () {
                           Navigator.pushNamed(context, '/admin_room_3');
+                        },
+                        text: "Gold 3 🏆💰",
+                        icon: Icons.star_purple500),
+                    const SizedBox(height: 5),
+                    CustomCard(
+                        onTap: () {
+                          Navigator.pushNamed(context, '/admin_room_premium');
+                        },
+                        text: "Premium 💎💰",
+                        icon: Icons.workspace_premium_sharp),
+                    const SizedBox(height: 5),
+                    CustomCard(
+                        onTap: () {
+                          Navigator.pushNamed(context, '/admin_room_locked');
                         },
                         text: "Locked",
                         icon: Icons.diamond),

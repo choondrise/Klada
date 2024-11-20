@@ -17,28 +17,56 @@ initialize_app(cred)
 db = firestore.client()
 firebase_functions.options.set_global_options(max_instances=10)
 
-def messaging_function(data, context):
-    # source = context.resource.split("/")[6]
-    tokens = []
-    users_ref = db.collection('users')
-    snapshot = users_ref.get()
-    for doc in snapshot:
-        user_data = doc.to_dict()
-        if 'token' in user_data:
-            if user_data['notificationSettings'] == True:
-                tokens.append(user_data['token'])
+
+room_mapping = {
+    "room_1": "Gold 1 🏆💰", 
+    "room_2": "Gold 2 🏆💰", 
+    "room_3": "Gold 3 🏆💰", 
+    "room_premium": "Premium 💎💰"}
+
+
+@on_document_created(document="messages/{roomName}/messages/{messageId}")
+def send_notification(event: Event[DocumentSnapshot | None]) -> None:
+    """
+    Listens for new documents added to the `/messages/{roomName}/messages/` path.
+    Sends a notification to all users with active notification settings.
+    """
+    if event.data is None:
+        print("No event data found. Exiting.")
+        return
+
+    # Extract room details from the event parameters
+    room_name = event.params.get("roomName", "Unknown Room Name")
+    message_id = event.params.get("messageId", "Unknown Message ID")
+    message_content = event.data.get("message")
+    # message_content = message_content[0:20] + "..."
 
     try:
-        message = messaging.Message(
-            notification=messaging.Notification(
-                title='Nova poruka',
-                body='Novi tip za vas'
-            )
+        # Collect all user tokens with active notification settings
+        tokens = []
+        users_ref = db.collection('users')
+        snapshot = users_ref.get()
+        for doc in snapshot:
+            user_data = doc.to_dict()
+            if user_data.get('notificationSettings', False):  # Check if notifications are enabled
+                token = user_data.get('token')
+                if token:
+                    tokens.append(token)
+
+        # Prepare the notification message
+        notification = messaging.Notification(
+            title=f"Nova poruka u {room_mapping.get(room_name, room_name)}",
+            body=message_content
         )
 
+        # Send the notification to each token
         for token in tokens:
-            message.token = token
+            message = messaging.Message(
+                notification=notification,
+                token=token
+            )
             response = messaging.send(message)
-            print('Successfully sent message:', response)
+            print(f"Successfully sent message to {token}: {response}")
+
     except Exception as e:
-        print('Error sending notification:', e)
+        print(f"Error while sending notifications: {e}")
