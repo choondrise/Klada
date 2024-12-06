@@ -78,7 +78,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   RadioListTile<String>(
-                    tileColor: Colors.white,
+                    activeColor: Colors.white,
                     title: const Text(
                       'Basic',
                       style: TextStyle(color: Colors.white),
@@ -92,7 +92,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                     },
                   ),
                   RadioListTile<String>(
-                    tileColor: Colors.white,
+                    activeColor: Colors.white,
                     title: const Text(
                       'Premium',
                       style: TextStyle(color: Colors.white),
