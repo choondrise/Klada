@@ -9,6 +9,7 @@ import 'package:klada/services/auth/auth_service.dart';
 import 'package:klada/services/database_manager.dart';
 import 'package:klada/services/notification_manager.dart';
 import 'package:klada/services/shared_preferences_helper.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
@@ -52,11 +53,14 @@ class _HomePageState extends State<HomePage> {
   }
 
   bool notificationSettings = true;
+  bool _isLoading = true;
 
   Future<void> initNotificationSettings() async {
     userId = SharedPreferencesHelper().getString('userId');
-    notificationSettings =
-        await databaseManager.getNotificationSettings(userId!);
+    notificationSettings = await databaseManager.getNotificationSettings(userId!);
+    setState(() {
+      _isLoading = false;
+    });
   }
 
   Future<void> switchNotifications() async {
@@ -71,6 +75,15 @@ class _HomePageState extends State<HomePage> {
     final authService = Provider.of<AuthService>(context, listen: false);
     String username = authService.currentUser!.email.toString();
     username = username.split('@')[0];
+
+    if (_isLoading) {
+      return Center(
+        child: LoadingAnimationWidget.waveDots(
+        color: CustomColors.primaryColorDark,
+        size: 40,
+      ));
+    }
+
     return Scaffold(
       backgroundColor: CustomColors.primaryColorDark,
       appBar: AppBar(

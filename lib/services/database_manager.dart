@@ -93,7 +93,7 @@ class DatabaseManager extends ChangeNotifier{
 
       // Update the notification settings for the specified room directly in Firestore
       await userRef.update({
-        'notificationSettings.allowed': value,
+        'notificationSettings': value,
       });
     } catch (e) {
       // Handle error

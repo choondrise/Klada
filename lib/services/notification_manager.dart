@@ -35,7 +35,16 @@ class NotificationManager {
         'notifications', 'notifications', importance: Importance.high,
         styleInformation: bigTextStyleInformation, priority: Priority.high, playSound: true
       );
-      NotificationDetails notificationDetails = NotificationDetails(android: androidNotificationDetails, iOS: const DarwinNotificationDetails());
+
+      DarwinNotificationDetails iosNotificationDetails = DarwinNotificationDetails(
+        presentAlert: true,
+        presentSound: true,
+        presentBadge: true,
+        badgeNumber: 1,
+        subtitle: message.notification!.body.toString(),
+        threadIdentifier: 'notifications',
+      );
+      NotificationDetails notificationDetails = NotificationDetails(android: androidNotificationDetails, iOS: iosNotificationDetails);
       await flutterLocalNotificationsPlugin.show(
         0, 
         message.notification?.title, 

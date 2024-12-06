@@ -15,17 +15,19 @@ class CustomButton extends StatelessWidget {
           color: CustomColors.primaryColor,
           borderRadius: BorderRadius.all(Radius.circular(5))),
       child: Center(
-          child: AnimatedButton(
-        borderRadius: 5.0,
-        backgroundColor: CustomColors.primaryColorDark,
-        onPress: onTap,
-        text: text,
-        textStyle: const TextStyle(
-            color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
-        transitionType: TransitionType.LEFT_TO_RIGHT,
-        animationDuration: const Duration(milliseconds: 200),
-        selectedTextColor: Colors.black,
-      )),
+        child: AnimatedButton(
+          borderRadius: 5.0,
+          backgroundColor: CustomColors.primaryColorDark,
+          onPress: onTap,
+          text: text,
+          isReverse: true,
+          textStyle: const TextStyle(
+              color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+          transitionType: TransitionType.LEFT_BOTTOM_ROUNDER,
+          animationDuration: const Duration(milliseconds: 200),
+          selectedTextColor: Colors.black,
+        )
+      ),
     );
   }
 }

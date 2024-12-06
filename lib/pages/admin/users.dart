@@ -78,6 +78,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   RadioListTile<String>(
+                    tileColor: Colors.white,
                     title: const Text(
                       'Basic',
                       style: TextStyle(color: Colors.white),
@@ -91,6 +92,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                     },
                   ),
                   RadioListTile<String>(
+                    tileColor: Colors.white,
                     title: const Text(
                       'Premium',
                       style: TextStyle(color: Colors.white),
@@ -124,7 +126,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
                 _updateSubscription(username, selectedSubscription);
                 Navigator.of(context).pop();
               },
-              child: const Text('OK'),
+              child: const Text('OK', style: TextStyle(color: CustomColors.primaryColor),),
             ),
           ],
         );
@@ -180,7 +182,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
           actions: <Widget>[
             TextButton(
               child: const Text(
-                'Nemoj brajo, nemoj',
+                'Nemoj',
                 style: TextStyle(color: Colors.white),
               ),
               onPressed: () {
@@ -190,7 +192,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
             TextButton(
               child: const Text(
                 'Reshi brata',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: CustomColors.primaryColor),
               ),
               onPressed: () {
                 // Delete the user here
@@ -234,7 +236,7 @@ class _UsersPageState extends State<UsersPage> with TickerProviderStateMixin {
             TextButton(
               child: const Text(
                 'Dodaj',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: CustomColors.primaryColor),
               ),
               onPressed: () {
                 _addUser(_usernameController.text);

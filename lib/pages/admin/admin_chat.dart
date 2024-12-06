@@ -166,17 +166,17 @@ class _AdminChatPageState extends State<AdminChatPage> {
       barrierDismissible: false, // User must tap button to close dialog
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: const Text('Brisi poruku'),
-          content: const Text('Os sigurno'),
+          title: const Text('Brisi poruku', style: TextStyle(color: Colors.white),),
+          content: const Text('Os sigurno', style: TextStyle(color: Colors.white),),
           actions: <Widget>[
             TextButton(
-              child: const Text('Necu'),
+              child: const Text('Necu', style: TextStyle(color: Colors.white),),
               onPressed: () {
                 Navigator.of(dialogContext).pop(); // Close the dialog
               },
             ),
             TextButton(
-              child: const Text('Aj da necu'),
+              child: const Text('Ocu', style: TextStyle(color: Colors.white),),
               onPressed: () {
                 Navigator.of(dialogContext).pop(); // Close the dialog
                 // Perform the actual deletion

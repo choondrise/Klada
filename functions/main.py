@@ -38,7 +38,10 @@ def send_notification(event: Event[DocumentSnapshot | None]) -> None:
     # Extract room details from the event parameters
     room_name = event.params.get("roomName", "Unknown Room Name")
     message_id = event.params.get("messageId", "Unknown Message ID")
+    isPicture = event.data.get("isPicture")
     message_content = event.data.get("message")
+    if isPicture:
+        message_content = "📸 Slika"
     # message_content = message_content[0:20] + "..."
 
     try:

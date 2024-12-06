@@ -16,10 +16,10 @@ class _RulesPageState extends State<RulesPage> {
   @override
   Widget build(BuildContext context) {
     const markdownText = '''
-- **Pratiti naše tipove i savjete oko ulaganja**  
-  Prije svega najbitnije je da zapamtite da za cijenu od **xx €** dobivate više različitih tipova svakoga dana koji nas mjesečno koštaju **xxxx €**. Uz same tipove dobivate i objašnjenja rizika i uloga. Iznimno je bitno da slušate što naši tipsteri savjetuju kako biste ostvarili najveći mogući profit.
+1. **Pratiti naše tipove i savjete oko ulaganja**  
+  Prije svega najbitnije je da zapamtite da za malenu cijenu dobivate više različitih tipova svakoga dana koji nas mjesečno koštaju nekoliko tisuća eura. Uz same tipove dobivate i objašnjenja rizika i uloga. Iznimno je bitno da slušate što naši tipsteri savjetuju kako biste ostvarili najveći mogući profit.
 
-- **Kladiti se na stranim kladionicama koje vam mi preporučamo kako bi izbjegli plaćanje poreza**  
+2. **Kladiti se na stranim kladionicama koje vam mi preporučamo kako bi izbjegli plaćanje poreza**  
   Ono što naglašavamo kroz cijeli svoj rad je obraćanje pažnje na detalje:  
   - U hrvatskim kladionicama čim uplatite tiket plaćate **5% poreza** na uplatu.  
   - Dobivate lošije kvote nego na internacionalnim kladionicama.  
@@ -28,13 +28,13 @@ class _RulesPageState extends State<RulesPage> {
   Upravo zbog toga, ako hoćete klađenju pristupiti kao profesionalac, morate izbaciti te postotke koje gubite zbog poreza. Stoga mi savjetujemo apsolutno svakom članu da otvori račun u internacionalnim kladionicama koje vam ne uzimaju porez od uplata i dobitaka te maksimizirate svoj profit od početka do kraja oklade.  
   *npr. Bet365 i Marathon Bet*
 
-- **Disciplina u klađenju**  
-  Kao i u svemu, pa tako i u klađenju, potrebna je disciplina i hladna glava. U Kladalyticsu stavljamo fokus na dugoročnu sliku i zaradu. Nismo ovdje da bismo vam dali jedan par i napravili od vas milionera; cilj nam je omogućiti svim članovima dodatan i, najvažnije, konstantan izvor mjesečne zarade.  
+3. **Disciplina u klađenju**  
+  Kao i u svemu, pa tako i u klađenju, potrebna je disciplina i hladna glava. U Kladalyticsu stavljamo fokus na dugoročnu sliku i zaradu. Nismo ovdje da bismo vam dali jedan par i napravili od vas milijunaša; cilj nam je omogućiti svim članovima dodatan i, najvažnije, konstantan izvor mjesečne zarade.  
   Upravo zato koristimo **unit sistem** koji za vas radi menadžment rizika i ne stavlja vas u poziciju da izgubite cijelu banku u jedan dan, već vas navodi ka ispravnom načinu klađenja.
 
-- **Unit sistem**  
-  Ovaj sistem je vrlo jednostavan i efektivan, a funkcionira tako da na početku mjeseca odredite svotu novca s kojom se planirate kladiti kroz cijeli mjesec. Potom se ta svota dijeli na **unite** ili jednostavnije dijelove.  
-  - Primjerice, ako planirate za klađenje izdvojiti **300€ mjesečno** / 10 unita = Unit iznosi **30€**.  
+4. **Unit sistem**  
+  Ovaj sistem je vrlo jednostavan i efektivan, a funkcionira tako da na početku mjeseca odredite svotu novca s kojom se planirate kladiti kroz cijeli mjesec. Potom se ta svota dijeli na **unite** ili jednostavnije dijelove. Jedan unit je stoti dio vaše banke.
+  - Primjerice, ako planirate za klađenje izdvojiti **300€ mjesečno** / 100 unita = Unit iznosi **3€**.  
 
   Na jake oklade ulažete više unita, a na riskantnije manje, sve to kako biste očuvali svoju banku i kladili se sukladno riziku tipova.  
 
